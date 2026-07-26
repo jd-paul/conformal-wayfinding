@@ -1,0 +1,108 @@
+{
+  "session_id": "20260420_001754_Diabetic_Retinopathy_accurate_mrd_rag_cp_ophthalmology_alpha0.05",
+  "timestamp": "2026-04-20T00:17:54.031056",
+  "disease": "Diabetic Retinopathy",
+  "domain": "ophthalmology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.05,
+  "analyzer_variant": null,
+  "final_mode": "inquiry",
+  "total_turns": 1,
+  "converged": false,
+  "top1_correct": false,
+  "top5_correct": false,
+  "mrr": 0.0,
+  "final_rank_of_truth": null,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Acute Zonal Occult Outer Retinopathy",
+          "score": 0.6027478787101763
+        },
+        {
+          "name": "Age-Related Macular Degeneration",
+          "score": 0.5788827522505433
+        },
+        {
+          "name": "Multiple Sclerosis",
+          "score": 0.5763766593508793
+        },
+        {
+          "name": "Stroke",
+          "score": 0.574682356531655
+        },
+        {
+          "name": "Catecholaminergic Polymorphic Ventricular Tachycardia",
+          "score": 0.5745956465726482
+        }
+      ],
+      "uncertainty": 0.5595650878891063,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 2,
+      "db_b_diseases": [
+        "Prevent Diabetes Problems: Keep Your Eyes Healthy",
+        "Stargardt Disease"
+      ],
+      "db_a_count": 85,
+      "confirmed_symptoms": [
+        "I have spots or specks that look like blood floating in my vision",
+        "My vision has become distorted",
+        "My vision has become quite blurred",
+        "The blurred and distorted vision makes reading and seeing details very difficult",
+        "The spots are especially noticeable when I wake up in the morning"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1506,
+      "doctor_tokens_output": 420,
+      "doctor_tokens_total": 1926,
+      "inquiries": [
+        "To help rule in or out Stargardt Disease, do you have a family history of early-onset vision loss or macular degeneration?",
+        "To help rule in or out Stargardt Disease, have you noticed any difficulty seeing in dim light or at night?",
+        "To help differentiate between the top candidates, do you have a history of diabetes mellitus?",
+        "To help differentiate between the top candidates, have you experienced any neurological symptoms such as numbness, tingling, or weakness in your limbs?",
+        "To help differentiate between the top candidates, what is your age?"
+      ],
+      "analysis_reasoning": "The patient presents with acute-onset visual disturbances including blood-like floaters, blurring, and distortion, most prominent in the morning. The evidence-based scoring system has identified a broad list of candidate diseases (DB-A) that all match the patient's reported symptoms, resulting in high symptom coverage but low specificity. Stargardt Disease is the only disease flagged by the DB-B (conformal prediction) filter, suggesting it is a high-confidence candidate that warrants specific investigation. The top DB-A diseases include retinal conditions (Acute Zonal Occult Outer Retinopathy, Age-Related Macular Degeneration, Diabetic Retinopathy) and a neurological condition (Multiple Sclerosis). The inquiries are generated according to the instructions: two specific questions for the DB-B disease (Stargardt Disease) targeting its hallmark features of family history and nyctalopia, followed by three questions to differentiate between the top DB-A candidates by probing for key risk factors (diabetes, neurological symptoms, age).",
+      "doctor_thinking": "The patient's latest message is a restatement of their confirmed symptoms, which are already in the profile. My task is to gather more information. The diagnostic uncertainty is moderately high (0.56), so I need to be exploratory and humble. The response mode is inquiry, and I have a list of prioritized clarifying questions to ask.\n\nThe candidate diseases list shows several conditions with similar symptom matches, including some serious neurological and retinal conditions. However, the conformal prediction status notes that the strict DB-B filter identified 2 disease candidates, though none are explicitly flagged in the list provided. The prioritized questions are designed to help rule in/out Stargardt Disease and differentiate between the top candidates (like Multiple Sclerosis, Stroke, etc.).\n\nI need to ask ALL the provided questions that apply to different diseases. The first two target Stargardt Disease. The next three help differentiate among the broader list (like Age-Related Macular Degeneration, Multiple Sclerosis, Stroke). I should ask them in a conversational, empathetic way, acknowledging the patient's distress first.\n\nI'll start by validating their experience, then ask the questions naturally, weaving them into the conversation. I should use precise terminology as instructed.",
+      "turn_duration_seconds": 78.02,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 2,
+      "db_b_ground_truth_count": 0
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 6,
+      "db_b_diseases": [
+        "Prevent Diabetes Problems: Keep Your Eyes Healthy",
+        "Stargardt Disease"
+      ],
+      "ground_truth_in_set": false,
+      "empty_set": false
+    }
+  ],
+  "cumulative_doctor_input_tokens": 1506,
+  "cumulative_doctor_output_tokens": 420,
+  "cumulative_doctor_total_tokens": 1926,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. I've been having some trouble with my eyes lately. I've noticed spots or specks that look like blood floating in my vision, especially when I wake up in the morning. Also, my vision has become quite blurred and distorted, which makes reading and seeing details very difficult."
+    },
+    {
+      "role": "Doctor",
+      "content": "Thank you for explaining that so clearly. I can hear how concerning and frustrating these changes in your vision must be, especially with how they're affecting reading and daily tasks. To help me understand what might be going on, I need to ask a few more specific questions. This will help us narrow down the possibilities.\n\nFirst, some conditions can run in families. Do you have a family history of early-onset vision loss or macular degeneration?\n\nRelated to that, have you noticed any particular difficulty seeing in dim light or at night?\n\nTo help us look at other potential causes, a few broader questions are important. Do you have a history of diabetes mellitus?\n\nAlso, have you experienced any other changes in how your body feels, such as numbness, tingling, or weakness in your arms or legs?\n\nFinally, if you don't mind sharing, what is your age?",
+      "thinking": "The patient's latest message is a restatement of their confirmed symptoms, which are already in the profile. My task is to gather more information. The diagnostic uncertainty is moderately high (0.56), so I need to be exploratory and humble. The response mode is inquiry, and I have a list of prioritized clarifying questions to ask.\n\nThe candidate diseases list shows several conditions with similar symptom matches, including some serious neurological and retinal conditions. However, the conformal prediction status notes that the strict DB-B filter identified 2 disease candidates, though none are explicitly flagged in the list provided. The prioritized questions are designed to help rule in/out Stargardt Disease and differentiate between the top candidates (like Multiple Sclerosis, Stroke, etc.).\n\nI need to ask ALL the provided questions that apply to different diseases. The first two target Stargardt Disease. The next three help differentiate among the broader list (like Age-Related Macular Degeneration, Multiple Sclerosis, Stroke). I should ask them in a conversational, empathetic way, acknowledging the patient's distress first.\n\nI'll start by validating their experience, then ask the questions naturally, weaving them into the conversation. I should use precise terminology as instructed."
+    }
+  ],
+  "metadata": {}
+}

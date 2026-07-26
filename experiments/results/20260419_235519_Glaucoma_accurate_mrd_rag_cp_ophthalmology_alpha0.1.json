@@ -1,0 +1,102 @@
+{
+  "session_id": "20260419_235519_Glaucoma_accurate_mrd_rag_cp_ophthalmology_alpha0.1",
+  "timestamp": "2026-04-19T23:55:19.848431",
+  "disease": "Glaucoma",
+  "domain": "ophthalmology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.1,
+  "analyzer_variant": null,
+  "final_mode": "inquiry",
+  "total_turns": 1,
+  "converged": false,
+  "top1_correct": true,
+  "top5_correct": true,
+  "mrr": 1.0,
+  "final_rank_of_truth": 1,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Glaucoma",
+          "score": 0.8495175414357629
+        },
+        {
+          "name": "Cataract",
+          "score": 0.7905268709099071
+        },
+        {
+          "name": "Bietti Crystalline Dystrophy",
+          "score": 0.7151001803050367
+        },
+        {
+          "name": "Adult-Onset Leukoencephalopathy With Axonal Spheroids And Pigmented Glia",
+          "score": 0.5746090489427987
+        },
+        {
+          "name": "Bad Breath",
+          "score": 0.5742764356731341
+        }
+      ],
+      "uncertainty": 0.7104246360713338,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 0,
+      "db_b_diseases": [],
+      "db_a_count": 121,
+      "confirmed_symptoms": [
+        "Driving is more difficult",
+        "I have blurred vision",
+        "I have gradual loss of peripheral vision over the past year",
+        "I miss objects on my desk",
+        "I sometimes bump into doorways",
+        "Reading is more difficult"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1513,
+      "doctor_tokens_output": 576,
+      "doctor_tokens_total": 2089,
+      "inquiries": [
+        "To help differentiate Glaucoma from other causes, have you experienced any eye pain, headaches, or halos around lights?",
+        "To help rule in Cataract, have you noticed that your vision is worse in bright light or that colors appear faded or yellowed?",
+        "To help assess for Bietti Crystalline Dystrophy, have you or any family members been diagnosed with any inherited retinal diseases?",
+        "To help rule out Age-Related Macular Degeneration, have you noticed any distortion or waviness in straight lines (like door frames or text on a page)?"
+      ],
+      "analysis_reasoning": "No high-confidence DB-B diseases were identified via conformal prediction. Therefore, questions are generated to differentiate the top 4 DB-A diseases based on their scores and clinical profiles. Glaucoma (score 0.85) and Cataract (score 0.791) are the leading differentials for this presentation of progressive, painless peripheral vision loss. Bietti Crystalline Dystrophy is a less common but plausible candidate. Age-Related Macular Degeneration is included as a common cause of visual difficulty, though its typical central scotoma contrasts with the patient's peripheral complaint. The inquiries target key differentiating features not yet reported: pain/halos for glaucoma, photophobia/color changes for cataract, family history for Bietti's, and metamorphopsia for AMD.",
+      "doctor_thinking": "The patient, Michael, has presented with a clear and concerning history of progressive visual changes over the past year. His description is classic for peripheral vision loss (things fading away to the side) leading to functional impairment (bumping into things, missing objects). He also has blurred vision affecting near (reading) and distance (driving) tasks.\n\nThe diagnostic context shows high uncertainty (0.71). The top candidates based on symptom overlap are Glaucoma, Cataract, and Bietti Crystalline Dystrophy. The strict conformal filter didn't return any matches, meaning we're working from broader patterns, so we need to gather more specific information to differentiate.\n\nMy tone needs to be exploratory and humble, acknowledging his concerns while gathering crucial details. I should briefly validate his message, then ask the prioritized clarifying questions. All four questions target different diseases and are important to ask.\n\n1. The first question targets Glaucoma, the highest-scoring candidate. Asking about eye pain, headaches, or halos helps differentiate open-angle (often asymptomatic) from angle-closure glaucoma (which can have those symptoms).\n2. The second question targets Cataract, asking about photophobia and color changes, which are common.\n3. The third question targets Bietti Crystalline Dystrophy, a rare inherited condition. A family history question is key.\n4. The fourth question targets Age-Related Macular Degeneration (AMD), which wasn't in the top 5 but is a major cause of vision loss. Asking about metamorphopsia (distortion of lines) is a classic screening question for macular issues, which can sometimes present with central blur that the patient might describe generally. It's a good rule-out question.\n\nI will combine these into a natural, empathetic dialogue, asking several questions in one turn as instructed, since diagnostic accuracy is critical.",
+      "turn_duration_seconds": 84.56,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 2,
+      "db_b_ground_truth_count": 0
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.1,
+      "nominal_coverage": 98.18,
+      "q_hat": 0.9818,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 0,
+      "db_b_diseases": [],
+      "ground_truth_in_set": false,
+      "empty_set": true
+    }
+  ],
+  "cumulative_doctor_input_tokens": 1513,
+  "cumulative_doctor_output_tokens": 576,
+  "cumulative_doctor_total_tokens": 2089,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. My name is Michael. I’ve been getting more and more concerned about my eyesight lately. Over the past year or so, I’ve noticed a gradual loss of my peripheral vision—things off to the side just seem to fade away. It’s gotten to the point where I sometimes bump into doorways or miss objects on my desk. I’ve also been experiencing some blurred vision, which makes reading and driving more difficult."
+    },
+    {
+      "role": "Doctor",
+      "content": "Hello Michael, thank you for sharing that with me. It sounds like these changes in your vision over the past year have been quite worrying and are really starting to affect your daily life. I appreciate you describing it so clearly—that gradual fading away of your side vision and the blurriness is very important information.\n\nTo help us understand what might be going on, I need to ask a few more specific questions. They might seem unrelated, but they help us distinguish between different possible causes.\n\nFirst, have you experienced any eye pain, headaches, or noticed halos or rainbow-colored rings around lights?\n\nSecond, have you noticed that your vision is worse in bright light, or that colors appear faded or have a yellowish tint?\n\nThird, is there any history of inherited eye diseases in your family? Have you or any relatives been diagnosed with conditions affecting the retina?\n\nAnd finally, have you noticed any distortion or waviness in straight lines, like door frames or the lines on a page of text?",
+      "thinking": "The patient, Michael, has presented with a clear and concerning history of progressive visual changes over the past year. His description is classic for peripheral vision loss (things fading away to the side) leading to functional impairment (bumping into things, missing objects). He also has blurred vision affecting near (reading) and distance (driving) tasks.\n\nThe diagnostic context shows high uncertainty (0.71). The top candidates based on symptom overlap are Glaucoma, Cataract, and Bietti Crystalline Dystrophy. The strict conformal filter didn't return any matches, meaning we're working from broader patterns, so we need to gather more specific information to differentiate.\n\nMy tone needs to be exploratory and humble, acknowledging his concerns while gathering crucial details. I should briefly validate his message, then ask the prioritized clarifying questions. All four questions target different diseases and are important to ask.\n\n1. The first question targets Glaucoma, the highest-scoring candidate. Asking about eye pain, headaches, or halos helps differentiate open-angle (often asymptomatic) from angle-closure glaucoma (which can have those symptoms).\n2. The second question targets Cataract, asking about photophobia and color changes, which are common.\n3. The third question targets Bietti Crystalline Dystrophy, a rare inherited condition. A family history question is key.\n4. The fourth question targets Age-Related Macular Degeneration (AMD), which wasn't in the top 5 but is a major cause of vision loss. Asking about metamorphopsia (distortion of lines) is a classic screening question for macular issues, which can sometimes present with central blur that the patient might describe generally. It's a good rule-out question.\n\nI will combine these into a natural, empathetic dialogue, asking several questions in one turn as instructed, since diagnostic accuracy is critical."
+    }
+  ],
+  "metadata": {}
+}

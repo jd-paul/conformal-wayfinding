@@ -1,0 +1,198 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260420003443
+Username: PAUL\Jocely
+RunAs User: PAUL\Jocely
+Configuration Name: 
+Machine: PAUL (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 18520
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[Setup] Transcript logging to: experiments/overnight_logs\overnight_20260420_003443.log
+[Warning] NVIDIA GPU detected. Two parallel processes will each load embeddings.
+          If you have < 8GB VRAM, consider running a single instance instead.
+
+========================================
+ PHASE 1: Table 2 (Conformal Accuracy)
+========================================
+  Split: alpha=0.10 (20 sessions) + alpha=0.15 (20 sessions)
+
+[Launcher] Starting T2_alpha010 at 00:34:44
+  Command: C:\kSWE\dissertation\.venv\Scripts\python.exe run_experiments.py --table 2 --alpha 0.10 --max-turns 6 --resume
+  StdOut : experiments/overnight_logs\T2_alpha010_stdout.log
+  StdErr : experiments/overnight_logs\T2_alpha010_stderr.log
+
+[Launcher] Starting T2_alpha015 at 00:34:44
+  Command: C:\kSWE\dissertation\.venv\Scripts\python.exe run_experiments.py --table 2 --alpha 0.15 --max-turns 6 --resume
+  StdOut : experiments/overnight_logs\T2_alpha015_stdout.log
+  StdErr : experiments/overnight_logs\T2_alpha015_stderr.log
+
+[Wait] Waiting for 2 job(s) to finish...
+  -> T2_alpha010 (PID: 15104)
+  -> T2_alpha015 (PID: 15736)
+[Wait] All jobs finished at 04:19:16.
+
+========================================
+  T2_alpha010
+========================================
+  Mean MRR: 0.250
+
+============================================================
+ ALL BATCHES COMPLETE
+============================================================
+
+Table 2 | alpha=0.1 | ophthalmology
+  Sessions: 5
+  Top-1: 80.0% | Top-5: 80.0%
+  Convergence: 0.0% | Mean Turns: 1.0
+
+Table 2 | alpha=0.1 | cardiology
+  Sessions: 5
+  Top-1: 40.0% | Top-5: 60.0%
+  Convergence: 100.0% | Mean Turns: 5.4
+
+Table 2 | alpha=0.1 | oncology
+  Sessions: 5
+  Top-1: 60.0% | Top-5: 80.0%
+  Convergence: 100.0% | Mean Turns: 5.6
+
+Table 2 | alpha=0.1 | nephrology
+  Sessions: 5
+  Top-1: 20.0% | Top-5: 40.0%
+  Convergence: 100.0% | Mean Turns: 5.0
+
+--- STDERR (130 bytes) ---
+No sentence-transformers model found with name thomas-sounack/BioClinical-ModernBERT-base. Creating a new one with mean pooling.
+
+========================================
+  T2_alpha015
+========================================
+  Mean MRR: 0.300
+
+============================================================
+ ALL BATCHES COMPLETE
+============================================================
+
+Table 2 | alpha=0.15 | ophthalmology
+  Sessions: 5
+  Top-1: 80.0% | Top-5: 80.0%
+  Convergence: 100.0% | Mean Turns: 4.4
+
+Table 2 | alpha=0.15 | cardiology
+  Sessions: 5
+  Top-1: 40.0% | Top-5: 40.0%
+  Convergence: 60.0% | Mean Turns: 4.4
+
+Table 2 | alpha=0.15 | oncology
+  Sessions: 5
+  Top-1: 40.0% | Top-5: 80.0%
+  Convergence: 100.0% | Mean Turns: 6.0
+
+Table 2 | alpha=0.15 | nephrology
+  Sessions: 5
+  Top-1: 20.0% | Top-5: 40.0%
+  Convergence: 100.0% | Mean Turns: 5.4
+
+--- STDERR (130 bytes) ---
+No sentence-transformers model found with name thomas-sounack/BioClinical-ModernBERT-base. Creating a new one with mean pooling.
+
+========================================
+ PHASE 2: Table 3 (Analyzer Ablation)
+========================================
+  Split: ophthalmology+cardiology (25 sessions) + oncology+nephrology (25 sessions)
+
+[Launcher] Starting T3_oc at 04:19:16
+  Command: C:\kSWE\dissertation\.venv\Scripts\python.exe run_experiments.py --table 3 --domain ophthalmology,cardiology --max-turns 6 --resume
+  StdOut : experiments/overnight_logs\T3_oc_stdout.log
+  StdErr : experiments/overnight_logs\T3_oc_stderr.log
+
+[Launcher] Starting T3_on at 04:19:16
+  Command: C:\kSWE\dissertation\.venv\Scripts\python.exe run_experiments.py --table 3 --domain oncology,nephrology --max-turns 6 --resume
+  StdOut : experiments/overnight_logs\T3_on_stdout.log
+  StdErr : experiments/overnight_logs\T3_on_stderr.log
+
+[Wait] Waiting for 2 job(s) to finish...
+  -> T3_oc (PID: 22424)
+  -> T3_on (PID: 25384)
+[Wait] All jobs finished at 08:26:28.
+
+========================================
+  T3_oc
+========================================
+
+  +-- Doctor's Thinking -----------------------------------+
+  | The patient's latest message provides crucial informat |
+  |                                                        |
+  | Given the diagnostic uncertainty score of 0.58, we are |
+  |                                                        |
+  | My tone should be exploratory and humble, acknowledgin |
+  |                                                        |
+  | I will start by validating their detailed response, th |
+  +--------------------------------------------------------+
+Doctor: Thank you for such a clear and detailed explanation. It's very helpful. I understand how concerning and disruptive these changes must be, especially knowing your family history. You've given me a very complete picture of what you're experiencing.
+
+To help us narrow down the specific causeâ€”whether it's related to the eye pressure issue you were told about years ago, a change in the lens of the eye (a cataract), or something elseâ€”I have a few more specific questions. They might seem a bit technical, but they're very useful for telling similar conditions apart.
+
+First, to help distinguish between issues related to eye pressure and other causes, have you experienced any pain, redness, or a specific feeling of pressure or aching in your eyes themselves?
+
+Second, regarding the blurriness and glare: do you find your vision is more blurred in very bright light, and does it seem to improve a little in dimmer or shaded conditions?
+
+Third, have you noticed any particular difficulty seeing in low light or at night, beyond the halos around lights? For example, needing much more light to read or navigate in a dark room?
+
+Fourth, while your symptoms seem focused on your eyes, it's always good to check for any underlying conditions that can affect vision. Have you ever been diagnosed with diabetes, or have you noticed symptoms like increased thirst, needing to urinate more often, or unexplained weight changes?
+
+And finally, aside from the vision changes, do you have any unusual sensations like burning pain, tingling, or numbness in your feet or hands?
+
+I know that's a lot. Please take your time. Your answers will help us build the most accurate picture possible.
+
+--- STDERR (130 bytes) ---
+No sentence-transformers model found with name thomas-sounack/BioClinical-ModernBERT-base. Creating a new one with mean pooling.
+
+========================================
+  T3_on
+========================================
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+Patient: No, I haven't noticed any new swelling or veins standing out on my neck or chest. Everything looks normal there.
+
+As for urinating, no, I haven't had any trouble with that. My stream feels normal, and there's no pain or discomfort in my testicles.
+
+Thinking back... I always had a bit of a "smoker's cough," a dry hack here and there, for years. And sure, over the last decade or so, I'd get winded a little easier than my friends when doing heavy work. But it was so gradual I just figured it was age and the cigarettes. This recent changeâ€”where I can't catch my breath just walking to the mailbox or lying in bed, and the constant painâ€”that's completely new and different. It's not just more of the same; it's a whole new level of trouble that came on fast.
+
+And yes, actually, now that you ask... about two weeks ago, I felt a small, firm lump just above my right collarbone. It's not really painful, but it's there. I haven't noticed anything in my neck or armpits, just that one spot.
+
+
+-------------------------- TURN 6 --------------------------
+
+[Process] Updating patient profile...
+  â€¢ Symptoms: 18 confirmed
+    Propositional: I have a constant, dull chest ache on the right side, I have a cough productive of thick, sticky, rusty or pinkish phlegm, I have a cough that has been getting worse over time, I have a decreased appetite, I have a history of occupational exposure to dust and possible asbestos in construction, I have a history of smoking a pack a day for 35 years (quit 5 years ago), I have a hoarse and raspy voice, I have a new, deep ache in my lower back and hips, especially at night, I have a small, firm lump just above my right collarbone, I have been coughing up a little bit of blood, I have been waking up feeling clammy and damp more often over the last month, I have chest pain that gets sharper with deep breaths or coughing fits, I have chest pain that radiates to my upper back and right shoulder, I have constant pain in my chest, I have hoarseness or a change in my voice, I have lost 15 pounds over the last three months without trying, I have new, persistent headaches, I have shortness of breath that is worse when lying flat
+    Denied: I have a feeling of fullness in my head when I bend over, I have black or tarry stools, I have blurry vision, I have chills, I have crackling or Velcro-like sounds when breathing in, I have difficulty urinating, a weak urine stream, or pain in my testicles, I have difficulty walking or changes in balance or coordination, I have drenching night sweats, I have ever had a positive TB skin test or blood test, I have fever, I have frequent urination, I have had contact with anyone known to have tuberculosis, I have increased thirst, I have new muscle weakness in my shoulders or hips, I have significant abdominal pain, I have swelling in my ankles, feet, or legs, I have swelling in my face, neck, or arms, I have unusual skin rashes, I have visible swelling or new prominence of the veins in my neck or chest, I have weakness, numbness, or seizures
+  â€¢ Summary: The patient presented with a chief complaint of a persistent, worsening cough an...
+[Retrieve] Querying medical databases...
+Retriever: Applied conformal filter with q=0.9795 (95%)
+Retriever: Documents before filtering: 10
+Retriever: Documents after filtering: 0
+  â€¢ DB-A (propositions): 126 documents
+  â€¢ DB-B (summaries): 0 documents
+[Analyze] Identifying candidate diseases...
+
+--- STDERR (130 bytes) ---
+No sentence-transformers model found with name thomas-sounack/BioClinical-ModernBERT-base. Creating a new one with mean pooling.
+
+========================================
+ PHASE 3: Generating analysis tables
+========================================
+
+**********************
+Windows PowerShell transcript end
+End time: 20260420082629
+**********************

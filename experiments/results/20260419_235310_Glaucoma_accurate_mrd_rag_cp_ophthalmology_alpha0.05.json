@@ -1,0 +1,101 @@
+{
+  "session_id": "20260419_235310_Glaucoma_accurate_mrd_rag_cp_ophthalmology_alpha0.05",
+  "timestamp": "2026-04-19T23:53:10.129160",
+  "disease": "Glaucoma",
+  "domain": "ophthalmology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.05,
+  "analyzer_variant": null,
+  "final_mode": "inquiry",
+  "total_turns": 1,
+  "converged": false,
+  "top1_correct": false,
+  "top5_correct": false,
+  "mrr": 0.0,
+  "final_rank_of_truth": null,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Acute Zonal Occult Outer Retinopathy",
+          "score": 0.6720295587905231
+        },
+        {
+          "name": "Deafness-Dystonia-Optic Neuronopathy Syndrome",
+          "score": 0.580494055438426
+        },
+        {
+          "name": "Cataract",
+          "score": 0.5799267249700102
+        },
+        {
+          "name": "Prevent Diabetes Problems: Keep Your Heart And Blood Vessels Healthy",
+          "score": 0.5785561901376801
+        },
+        {
+          "name": "Acute Lymphocytic Leukemia",
+          "score": 0.576149743388152
+        }
+      ],
+      "uncertainty": 0.7302873546682749,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 0,
+      "db_b_diseases": [],
+      "db_a_count": 75,
+      "confirmed_symptoms": [
+        "I have a gradual loss of peripheral vision over the past several months",
+        "I have difficulty seeing clearly in general",
+        "I have difficulty seeing things off to the side",
+        "I have progressively blurrier vision"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1577,
+      "doctor_tokens_output": 638,
+      "doctor_tokens_total": 2215,
+      "inquiries": [
+        "To help rule in or out Cataract, have you noticed increased sensitivity to glare, especially at night, or a need for frequent changes in your eyeglass prescription?",
+        "To help rule in or out Deafness-Dystonia-Optic Neuronopathy Syndrome, have you experienced any hearing loss, even if mild, or do you have a known family history of genetic neurological disorders?",
+        "To help rule in or out Glaucoma, have you experienced any eye pain, headaches, or halos around lights, or do you have a family history of glaucoma?",
+        "To help rule in or out Age-Related Macular Degeneration, have you noticed any distortion of straight lines (like door frames or text on a page) or a dark or empty area in the center of your vision?",
+        "To help differentiate between these conditions, have you had any recent eye trauma, a history of diabetes, or been exposed to radiation therapy?"
+      ],
+      "analysis_reasoning": "No high-confidence DB-B diseases were identified via conformal prediction. Therefore, clarifying questions are generated to distinguish between the top 5 DB-A diseases based on their evidence-based scores. The differential diagnosis is broad, encompassing retinal disorders (Acute Zonal Occult Outer Retinopathy, Age-Related Macular Degeneration), a neurodegenerative syndrome (Deafness-Dystonia-Optic Neuronopathy), a lens disorder (Cataract), and an optic neuropathy (Glaucoma). All top candidates perfectly match the patient's reported symptoms of progressive peripheral vision loss and blurriness, making differentiation critical. Questions target the most distinctive, non-overlapping features of each leading candidate: glare and prescription changes for Cataract; hearing loss and family history for the syndrome; pain and halos for Glaucoma; and central visual distortion for Macular Degeneration. A final question addresses common risk factors (trauma, diabetes, radiation) that could point towards specific subtypes like traumatic or diabetic cataracts.",
+      "doctor_thinking": "The patient, Michael, has presented with a clear and concerning history of progressive visual changes over several months. The key symptoms are a gradual loss of peripheral vision and progressive blurring. He is worried, which is completely understandable. The diagnostic uncertainty is high (0.73), meaning we are far from a conclusion. The top candidates from the broader retrieval are Acute Zonal Occult Outer Retinopathy, Deafness-Dystonia-Optic Neuronopathy Syndrome, and Cataract. However, the strict conformal filter didn't return any matches, so we're working with patterns that share these symptoms. The provided prioritized questions are designed to help differentiate between several possibilities, including Cataract, Deafness-Dystonia-Optic Neuronopathy Syndrome, Glaucoma, and Age-Related Macular Degeneration, as well as gather important general risk factors.\n\nMy response needs to:\n1. Acknowledge and validate Michael's concern and his clear description.\n2. Explain that we need to ask some specific questions to narrow down the many possible causes of his symptoms.\n3. Ask the five prioritized questions in a conversational, empathetic, and natural way. I should combine them into a flowing dialogue rather than a robotic list. Since diagnostic accuracy is critical and each question targets a different disease or important factor, I will ask them all in this turn as instructed.\n4. Maintain an exploratory and humble tone, as we are still gathering information.\n\nI'll structure my response to first validate him, then explain the need for more details, and then ask the questions grouped logically—perhaps starting with symptoms that might accompany the vision changes (glare, halos, distortion), then moving to associated symptoms (hearing loss), and finally to important medical history (family history, diabetes, trauma, radiation).",
+      "turn_duration_seconds": 93.76,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 2,
+      "db_b_ground_truth_count": 0
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 0,
+      "db_b_diseases": [],
+      "ground_truth_in_set": false,
+      "empty_set": true
+    }
+  ],
+  "cumulative_doctor_input_tokens": 1577,
+  "cumulative_doctor_output_tokens": 638,
+  "cumulative_doctor_total_tokens": 2215,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. My name is Michael. I’ve been quite worried about my eyesight lately. Over the past several months, I’ve noticed a gradual loss of my peripheral vision—things off to the side are just fading away. It’s also gotten harder to see clearly in general; my vision has become progressively blurrier."
+    },
+    {
+      "role": "Doctor",
+      "content": "Hello Michael. Thank you for that very clear description. It sounds like these changes have been quite gradual but very noticeable, and it's completely understandable that you're worried. What you're describing—the loss of side vision and the general blurring—is important, and it helps me start to understand what's happening.\n\nTo figure out the specific cause, I need to ask you some more detailed questions. Several different eye conditions can share the symptoms you've mentioned, so these details will help us distinguish between them.\n\nFirst, regarding the quality of your vision:\n- Have you noticed that bright lights, especially at night like headlights, cause more glare or starbursts than they used to?\n- Do you see halos or colored rings around lights?\n- When you look at straight lines, like door frames or lines of text on a page, do they appear wavy, distorted, or bent?\n\nNext, have you experienced any other changes alongside the vision issues, even mild ones? For example, any change in your hearing?\n\nAnd finally, some important background can help:\n- Do you have a family history of eye diseases, particularly glaucoma?\n- Do you have any personal history of diabetes?\n- Have you had any recent injury to your eyes or, in the past, undergone radiation therapy to your head or neck?\n\nTake your time. Each piece of information is helpful.",
+      "thinking": "The patient, Michael, has presented with a clear and concerning history of progressive visual changes over several months. The key symptoms are a gradual loss of peripheral vision and progressive blurring. He is worried, which is completely understandable. The diagnostic uncertainty is high (0.73), meaning we are far from a conclusion. The top candidates from the broader retrieval are Acute Zonal Occult Outer Retinopathy, Deafness-Dystonia-Optic Neuronopathy Syndrome, and Cataract. However, the strict conformal filter didn't return any matches, so we're working with patterns that share these symptoms. The provided prioritized questions are designed to help differentiate between several possibilities, including Cataract, Deafness-Dystonia-Optic Neuronopathy Syndrome, Glaucoma, and Age-Related Macular Degeneration, as well as gather important general risk factors.\n\nMy response needs to:\n1. Acknowledge and validate Michael's concern and his clear description.\n2. Explain that we need to ask some specific questions to narrow down the many possible causes of his symptoms.\n3. Ask the five prioritized questions in a conversational, empathetic, and natural way. I should combine them into a flowing dialogue rather than a robotic list. Since diagnostic accuracy is critical and each question targets a different disease or important factor, I will ask them all in this turn as instructed.\n4. Maintain an exploratory and humble tone, as we are still gathering information.\n\nI'll structure my response to first validate him, then explain the need for more details, and then ask the questions grouped logically—perhaps starting with symptoms that might accompany the vision changes (glare, halos, distortion), then moving to associated symptoms (hearing loss), and finally to important medical history (family history, diabetes, trauma, radiation)."
+    }
+  ],
+  "metadata": {}
+}

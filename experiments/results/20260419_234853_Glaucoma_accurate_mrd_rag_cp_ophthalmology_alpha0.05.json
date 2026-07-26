@@ -1,0 +1,107 @@
+{
+  "session_id": "20260419_234853_Glaucoma_accurate_mrd_rag_cp_ophthalmology_alpha0.05",
+  "timestamp": "2026-04-19T23:48:53.122067",
+  "disease": "Glaucoma",
+  "domain": "ophthalmology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.05,
+  "analyzer_variant": null,
+  "final_mode": "inquiry",
+  "total_turns": 1,
+  "converged": false,
+  "top1_correct": true,
+  "top5_correct": true,
+  "mrr": 1.0,
+  "final_rank_of_truth": 1,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Glaucoma",
+          "score": 0.8672583742086416
+        },
+        {
+          "name": "Cone-Rod Dystrophy 6",
+          "score": 0.8002991313764167
+        },
+        {
+          "name": "Alstrm Syndrome",
+          "score": 0.5747289857288949
+        },
+        {
+          "name": "Long Qt Syndrome",
+          "score": 0.572584366839933
+        },
+        {
+          "name": "Basilar Migraine",
+          "score": 0.5717858181749653
+        }
+      ],
+      "uncertainty": 0.490852958254635,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 2,
+      "db_b_diseases": [
+        "Cataract Congenital Volkmann Type",
+        "Cone-Rod Dystrophy 6"
+      ],
+      "db_a_count": 96,
+      "confirmed_symptoms": [
+        "Blurred vision",
+        "Difficulty driving",
+        "Difficulty reading",
+        "Gradual loss of peripheral vision over the past year",
+        "Tunnel vision sensation"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1433,
+      "doctor_tokens_output": 669,
+      "doctor_tokens_total": 2102,
+      "inquiries": [
+        "To help rule in or out Cone-Rod Dystrophy 6, have you experienced any difficulty seeing in dim light or at night (nyctalopia), which is a hallmark of this retinal dystrophy?",
+        "To help rule in or out Cone-Rod Dystrophy 6, is there any family history of similar progressive vision loss or inherited retinal diseases?",
+        "To help rule in or out Cataract Congenital Volkmann Type, have you noticed any clouding or opacity in the lens of your eye that was present from birth or early childhood?",
+        "To help rule in or out Cataract Congenital Volkmann Type, was this visual field loss and blurring present from a very young age, or did it develop progressively later in life?"
+      ],
+      "analysis_reasoning": "Two diseases are present in the high-confidence DB-B list from conformal prediction: Cone-Rod Dystrophy 6 and Cataract Congenital Volkmann Type. Glaucoma, while the highest-scoring candidate (0.867), is not in DB-B. Following the instructions, inquiries are generated specifically for the two DB-B diseases. For Cone-Rod Dystrophy 6, a hallmark symptom (nyctalopia) and a key risk factor (family history) are targeted. For Cataract Congenital Volkmann Type, the defining feature (congenital lens opacity) and the typical onset (congenital vs. acquired) are targeted. These questions are designed to directly differentiate these specific, high-confidence candidates from the broader differential.",
+      "doctor_thinking": "The patient, Marcus, has presented with a clear description of progressive visual field loss and blurring over the past year. His symptoms are classic for conditions that cause peripheral vision loss, such as glaucoma or retinal dystrophies. The diagnostic context shows high uncertainty (0.49), meaning we are still in the information-gathering phase. The top candidate is Glaucoma, but the strict conformal filter (DB-B) has identified Cone-Rod Dystrophy 6 as a high-confidence candidate that needs to be specifically ruled in or out. There is also a mention of Cataract Congenital Volkmann Type in the questions, though it's not listed in the top 5 candidates—this suggests it may be a less likely but still relevant differential that passed the DB-B filter.\n\nMy task is to ask the four prioritized clarifying questions, all of which target the two DB-B diseases: Cone-Rod Dystrophy 6 and Cataract Congenital Volkmann Type. I need to ask all of them, as instructed. I can combine questions for the same disease to make the conversation flow naturally.\n\nFirst, I should acknowledge Marcus's concerns and validate his experience. Then, I'll explain that we need to gather more specific information to distinguish between different possible causes. I'll ask the questions in a conversational way, using precise medical terms but explaining them if needed.\n\nTone should be purposeful and measured, showing empathy for his worry while being clear and professional.\n\nPlan:\n1. Acknowledge his message and validate his concerns.\n2. Explain that his symptoms point to a few specific possibilities, and we need to ask some targeted questions.\n3. Ask the four questions, grouping them by disease:\n   - For Cone-Rod Dystrophy 6: ask about night blindness (nyctalopia) and family history.\n   - For Cataract Congenital Volkmann Type: ask about clouding from birth/childhood and whether symptoms were present from a young age.\n4. Keep the response natural and empathetic.",
+      "turn_duration_seconds": 90.26,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 8,
+      "db_b_ground_truth_count": 0
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 2,
+      "db_b_diseases": [
+        "Cataract Congenital Volkmann Type",
+        "Cone-Rod Dystrophy 6"
+      ],
+      "ground_truth_in_set": false,
+      "empty_set": false
+    }
+  ],
+  "cumulative_doctor_input_tokens": 1433,
+  "cumulative_doctor_output_tokens": 669,
+  "cumulative_doctor_total_tokens": 2102,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. My name is Marcus. I've been getting more and more worried about my eyesight lately. Over the past year or so, I've noticed a gradual loss of my peripheral vision—things off to the side just aren't as clear as they used to be. It's gotten to the point where I sometimes feel like I'm looking through a tunnel. I've also been experiencing some blurred vision, which makes reading and driving more difficult."
+    },
+    {
+      "role": "Doctor",
+      "content": "Hello Marcus. Thank you for sharing that with me. It's completely understandable that you're worried, and I appreciate you describing your symptoms so clearly. What you're experiencing—the gradual loss of side vision and that tunnel sensation, along with the blurriness—is very important, and it tells me we need to look into this carefully.\n\nTo figure out what's happening, I need to ask you some more specific questions. Your symptoms could point to a few different conditions, and the answers will help us narrow things down significantly.\n\nFirst, have you noticed any particular difficulty seeing in dim light or at night? Some conditions that affect the retina can cause a hallmark symptom called nyctalopia, or night blindness.\n\nSecond, is there any family history of similar progressive vision loss or inherited eye diseases?\n\nAnd then, a couple of other important points: have you ever been told you had, or noticed yourself, any clouding or opacity in the lens of your eye that was present from birth or very early childhood? Related to that, was this visual field loss and blurring something you've had since you were very young, or did it clearly start developing later in life, as you've described over this past year?\n\nTake your time with each of these. The details are very helpful.",
+      "thinking": "The patient, Marcus, has presented with a clear description of progressive visual field loss and blurring over the past year. His symptoms are classic for conditions that cause peripheral vision loss, such as glaucoma or retinal dystrophies. The diagnostic context shows high uncertainty (0.49), meaning we are still in the information-gathering phase. The top candidate is Glaucoma, but the strict conformal filter (DB-B) has identified Cone-Rod Dystrophy 6 as a high-confidence candidate that needs to be specifically ruled in or out. There is also a mention of Cataract Congenital Volkmann Type in the questions, though it's not listed in the top 5 candidates—this suggests it may be a less likely but still relevant differential that passed the DB-B filter.\n\nMy task is to ask the four prioritized clarifying questions, all of which target the two DB-B diseases: Cone-Rod Dystrophy 6 and Cataract Congenital Volkmann Type. I need to ask all of them, as instructed. I can combine questions for the same disease to make the conversation flow naturally.\n\nFirst, I should acknowledge Marcus's concerns and validate his experience. Then, I'll explain that we need to gather more specific information to distinguish between different possible causes. I'll ask the questions in a conversational way, using precise medical terms but explaining them if needed.\n\nTone should be purposeful and measured, showing empathy for his worry while being clear and professional.\n\nPlan:\n1. Acknowledge his message and validate his concerns.\n2. Explain that his symptoms point to a few specific possibilities, and we need to ask some targeted questions.\n3. Ask the four questions, grouping them by disease:\n   - For Cone-Rod Dystrophy 6: ask about night blindness (nyctalopia) and family history.\n   - For Cataract Congenital Volkmann Type: ask about clouding from birth/childhood and whether symptoms were present from a young age.\n4. Keep the response natural and empathetic."
+    }
+  ],
+  "metadata": {}
+}

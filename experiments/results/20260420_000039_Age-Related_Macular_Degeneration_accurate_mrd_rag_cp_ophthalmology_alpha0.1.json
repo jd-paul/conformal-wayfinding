@@ -1,0 +1,107 @@
+{
+  "session_id": "20260420_000039_Age-Related_Macular_Degeneration_accurate_mrd_rag_cp_ophthalmology_alpha0.1",
+  "timestamp": "2026-04-20T00:00:39.578951",
+  "disease": "Age-Related Macular Degeneration",
+  "domain": "ophthalmology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.1,
+  "analyzer_variant": null,
+  "final_mode": "inquiry",
+  "total_turns": 1,
+  "converged": false,
+  "top1_correct": true,
+  "top5_correct": true,
+  "mrr": 1.0,
+  "final_rank_of_truth": 1,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Age-Related Macular Degeneration",
+          "score": 0.8948077772331986
+        },
+        {
+          "name": "Stargardt Disease",
+          "score": 0.7766376986545416
+        },
+        {
+          "name": "Transient Ischemic Attack",
+          "score": 0.5793451917138143
+        },
+        {
+          "name": "Retinitis Pigmentosa",
+          "score": 0.579211640560157
+        },
+        {
+          "name": "Prevent Diabetes Problems: Keep Your Heart And Blood Vessels Healthy",
+          "score": 0.5757057799608867
+        }
+      ],
+      "uncertainty": 0.46586867698926515,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 1,
+      "db_b_diseases": [
+        "Stargardt Disease"
+      ],
+      "db_a_count": 118,
+      "confirmed_symptoms": [
+        "I have difficulty reading",
+        "I have gradual blurring in the center of my vision",
+        "I have trouble with my eyesight",
+        "I need much brighter light to see the page clearly",
+        "Straight lines look wavy or distorted to me",
+        "The blurring is especially in my left eye"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1582,
+      "doctor_tokens_output": 817,
+      "doctor_tokens_total": 2399,
+      "inquiries": [
+        "To help rule in or rule out Stargardt Disease, can you tell me your age and whether you have any family history of similar vision problems starting at a young age?",
+        "To help rule in or rule out Stargardt Disease, have you noticed any difficulty seeing in dim light or at night, or any loss of color vision?",
+        "To help differentiate Age-Related Macular Degeneration from other causes, do you have a history of smoking, high blood pressure, or cardiovascular disease?",
+        "To help rule out Transient Ischemic Attack, were your visual symptoms sudden in onset and did they completely resolve within 24 hours, or have they been persistent and gradually worsening?",
+        "To help rule out Retinitis Pigmentosa, have you noticed any difficulty with your side (peripheral) vision, such as bumping into objects, or significant trouble seeing in the dark?"
+      ],
+      "analysis_reasoning": "The patient presents with classic symptoms of central vision loss: gradual central blurring, metamorphopsia (wavy lines), and difficulty reading requiring brighter light, all more pronounced in the left eye. Age-Related Macular Degeneration (AMD) is the top candidate with a high clinical fit score (0.95), as it perfectly explains the symptom profile in an older demographic. Stargardt Disease is the only DB-B disease identified, indicating higher confidence from the conformal prediction model. It shares the symptom profile but is distinguished by its typical onset in childhood/young adulthood and genetic inheritance. The other candidates (Transient Ischemic Attack, Retinitis Pigmentosa, Diabetic Retinopathy) have lower clinical fit scores (0.5) as they are less typical explanations for isolated, gradual, unilateral central metamorphopsia without other hallmark features (e.g., transient nature, peripheral vision loss, or known diabetes). The inquiries are designed to target the key differentiators: age/family history for Stargardt, vascular risk factors for AMD, symptom duration for TIA, and pattern of vision loss for Retinitis Pigmentosa.",
+      "doctor_thinking": "The patient's latest message provides a clear description of their symptoms: gradual central blurring (worse in left eye), difficulty reading, needing brighter light, and metamorphopsia (wavy/distorted straight lines). This matches the clinical summary perfectly. The diagnostic context shows Age-Related Macular Degeneration (AMD) as the top candidate by score (0.895), but the strict conformal filter (DB-B) has identified only Stargardt Disease as a high-confidence candidate. This means with 90% confidence, the true condition is represented in the documents used, and Stargardt is the one that passed this stricter filter. However, AMD is still a strong contender based on symptom match and clinical fit.\n\nThe response mode is \"inquiry,\" and diagnostic uncertainty is 0.47 (moderate uncertainty), so I need to gather more information. I have five prioritized questions to ask, all of which apply. The instructions say to ask ALL provided questions that apply to different DB-B diseases, and each DB-B disease deserves at least one clarifying question. Stargardt Disease is the only DB-B candidate, so it deserves its questions (1 and 2). However, I should also ask the other questions to help differentiate from other strong candidates like AMD, TIA, and Retinitis Pigmentosa, as they are still in the differential. The instructions say \"If multiple questions target the same disease, you may combine them or select the most important one for that disease.\" For Stargardt, I have two questions. I can combine them into a natural flow.\n\nMy tone should be purposeful and measured, acknowledging we are narrowing down possibilities. I should start by briefly acknowledging the patient's message, which clearly expresses worry. Then, I need to turn the analytical strategy into a conversational, empathetic response, asking the questions in a natural way. I should use precise terminology but explain if needed.\n\nPlan for the response:\n1. Acknowledge the patient's concern and summarize their symptoms to show understanding.\n2. Explain that we need to ask some specific questions to narrow down the cause.\n3. Ask about age and family history (for Stargardt).\n4. Ask about night vision and color vision (for Stargardt, possibly combined with the first point).\n5. Ask about risk factors like smoking, high blood pressure (for AMD).\n6. Clarify the onset and persistence of symptoms (to rule out TIA).\n7. Ask about peripheral vision and night blindness (to rule out Retinitis Pigmentosa).\n\nI'll try to weave these into a natural conversation, perhaps grouping related questions.",
+      "turn_duration_seconds": 117.21,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 4,
+      "db_b_ground_truth_count": 0
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.1,
+      "nominal_coverage": 98.18,
+      "q_hat": 0.9818,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 1,
+      "db_b_diseases": [
+        "Stargardt Disease"
+      ],
+      "ground_truth_in_set": false,
+      "empty_set": false
+    }
+  ],
+  "cumulative_doctor_input_tokens": 1582,
+  "cumulative_doctor_output_tokens": 817,
+  "cumulative_doctor_total_tokens": 2399,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. I’ve been having some trouble with my eyesight lately, and it’s starting to worry me. Over the past few months, I’ve noticed a gradual blurring right in the center of my vision, especially in my left eye. It makes things like reading very difficult, and I find I need much brighter light to see the page clearly. Also, something strange has started happening—straight lines, like door frames or lines on a grid, sometimes look wavy or distorted to me."
+    },
+    {
+      "role": "Doctor",
+      "content": "Thank you for explaining that so clearly. I understand how worrying these changes in your vision must be, especially when they interfere with reading and distort your view of the world. What you're describing—the central blurring, need for brighter light, and wavy lines—are very specific symptoms that help us focus on what might be happening.\n\nTo figure out the most likely cause, I need to ask you a few more specific questions. This will help us distinguish between several possible conditions that can affect the central part of the retina.\n\nFirst, can you tell me your age? And, is there any family history of similar vision problems, particularly ones that started at a younger age?\n\nFollowing on that, have you noticed any particular difficulty seeing in dim light or at night, or any changes in how you perceive colors?\n\nI also need to ask about some general health factors. Do you have a history of smoking, high blood pressure, or any heart or blood vessel conditions like cardiovascular disease?\n\nTo be thorough, I want to confirm the pattern of your symptoms. You mentioned this has been gradual over months. Can you confirm that these visual changes have been persistent and gradually worsening, rather than coming on suddenly and completely resolving within a day?\n\nFinally, have you experienced any trouble with your side vision—for example, bumping into objects you didn't see out of the corner of your eye—or significant difficulty navigating in the dark?",
+      "thinking": "The patient's latest message provides a clear description of their symptoms: gradual central blurring (worse in left eye), difficulty reading, needing brighter light, and metamorphopsia (wavy/distorted straight lines). This matches the clinical summary perfectly. The diagnostic context shows Age-Related Macular Degeneration (AMD) as the top candidate by score (0.895), but the strict conformal filter (DB-B) has identified only Stargardt Disease as a high-confidence candidate. This means with 90% confidence, the true condition is represented in the documents used, and Stargardt is the one that passed this stricter filter. However, AMD is still a strong contender based on symptom match and clinical fit.\n\nThe response mode is \"inquiry,\" and diagnostic uncertainty is 0.47 (moderate uncertainty), so I need to gather more information. I have five prioritized questions to ask, all of which apply. The instructions say to ask ALL provided questions that apply to different DB-B diseases, and each DB-B disease deserves at least one clarifying question. Stargardt Disease is the only DB-B candidate, so it deserves its questions (1 and 2). However, I should also ask the other questions to help differentiate from other strong candidates like AMD, TIA, and Retinitis Pigmentosa, as they are still in the differential. The instructions say \"If multiple questions target the same disease, you may combine them or select the most important one for that disease.\" For Stargardt, I have two questions. I can combine them into a natural flow.\n\nMy tone should be purposeful and measured, acknowledging we are narrowing down possibilities. I should start by briefly acknowledging the patient's message, which clearly expresses worry. Then, I need to turn the analytical strategy into a conversational, empathetic response, asking the questions in a natural way. I should use precise terminology but explain if needed.\n\nPlan for the response:\n1. Acknowledge the patient's concern and summarize their symptoms to show understanding.\n2. Explain that we need to ask some specific questions to narrow down the cause.\n3. Ask about age and family history (for Stargardt).\n4. Ask about night vision and color vision (for Stargardt, possibly combined with the first point).\n5. Ask about risk factors like smoking, high blood pressure (for AMD).\n6. Clarify the onset and persistence of symptoms (to rule out TIA).\n7. Ask about peripheral vision and night blindness (to rule out Retinitis Pigmentosa).\n\nI'll try to weave these into a natural conversation, perhaps grouping related questions."
+    }
+  ],
+  "metadata": {}
+}

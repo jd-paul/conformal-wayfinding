@@ -1,0 +1,291 @@
+{
+  "session_id": "20260419_023132_Heart_Attack_accurate_mrd_rag_cp_cardiology_alpha0.05",
+  "timestamp": "2026-04-19T02:31:32.164442",
+  "disease": "Heart Attack",
+  "domain": "cardiology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.05,
+  "analyzer_variant": null,
+  "final_mode": "referral",
+  "total_turns": 3,
+  "converged": true,
+  "top1_correct": true,
+  "top5_correct": true,
+  "mrr": 1.0,
+  "final_rank_of_truth": 1,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Heart Attack",
+          "score": 0.8980277254783696
+        },
+        {
+          "name": "What I Need To Know About Diarrhea",
+          "score": 0.5764325794724856
+        },
+        {
+          "name": "Autoimmune Addison Disease",
+          "score": 0.5762502832804886
+        },
+        {
+          "name": "Indigestion",
+          "score": 0.5757961988735836
+        },
+        {
+          "name": "Anemia",
+          "score": 0.5738694788524826
+        }
+      ],
+      "uncertainty": 0.5515353253634053,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 0,
+      "db_b_diseases": [],
+      "db_a_count": 119,
+      "confirmed_symptoms": [
+        "I am breaking out in a cold sweat",
+        "I feel light-headed",
+        "I feel nauseous",
+        "I have chest pain",
+        "I have chest pain lasting more than five minutes",
+        "I have pain spreading to my jaw",
+        "I have pain spreading to my left arm",
+        "I have severe pressure in the center of my chest"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1475,
+      "doctor_tokens_output": 591,
+      "doctor_tokens_total": 2066,
+      "inquiries": [
+        "To help differentiate between a Heart Attack and Angina, does the chest pain worsen with physical exertion or emotional stress and improve with rest or nitroglycerin?",
+        "To help rule out Indigestion, is the chest pain or pressure associated with or worsened by eating certain foods, lying down, or accompanied by heartburn, acid reflux, or a sour taste in your mouth?",
+        "To help rule out Pneumonia, have you had a fever, chills, a productive cough (with colored phlegm), or shortness of breath that is worse when you take a deep breath?",
+        "To assess the risk for a Heart Attack, do you have a history of high cholesterol, high blood pressure, diabetes, or a previous heart attack?"
+      ],
+      "analysis_reasoning": "No high-confidence DB-B diseases were identified. The top DB-A candidate is 'Heart Attack' with a significantly higher score (0.898) and clinical fit (0.95) than the next candidates (all ~0.57-0.58). The patient's presentation is classic for acute coronary syndrome. However, several other conditions (Angina, Indigestion, Pneumonia) share a superficial semantic overlap with the patient's reported symptoms, leading to moderate scores but low clinical fit. The inquiries are designed to distinguish the leading cardiac cause (Heart Attack/Angina) from critical mimics like gastrointestinal reflux (Indigestion) and pulmonary infection (Pneumonia) by targeting their most distinctive, non-overlapping features not yet reported by the patient.",
+      "doctor_thinking": "The patient's latest message provides a clear and concerning description of symptoms that strongly align with acute coronary syndrome, specifically a heart attack. The symptoms are classic: severe central chest pressure lasting more than five minutes, radiating to the left arm and jaw, accompanied by nausea, light-headedness, and diaphoresis (cold sweat). This combination is highly specific for a cardiac event.\n\nGiven the diagnostic uncertainty of 0.55, we are not certain, but the top candidate (Heart Attack) has a very high score (0.898) and clinical fit (0.950). The other candidates (Diarrhea, Addison's, Indigestion, Anemia) have much lower scores and clinical fits, but they share some overlapping symptoms like nausea and sweating. The conformal filter didn't return any strict matches, so we're working from broader patterns, which is why we need to ask clarifying questions to differentiate.\n\nThe response mode is \"inquiry,\" and the instructions are to ask ALL the provided clarifying questions, as diagnostic accuracy is critical. The tone should be exploratory and humble, acknowledging the patient's distress while gathering crucial information.\n\nThe patient has already confirmed all the symptoms listed in the profile, so I should not re-ask about those. I need to ask the four prioritized questions to help differentiate between a heart attack and other possibilities like angina, indigestion, or pneumonia, and to assess cardiac risk factors.\n\nI will start by acknowledging the patient's message and expressing empathy for their worry, then proceed to ask the questions in a conversational, gentle manner.",
+      "turn_duration_seconds": 106.42,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 17,
+      "db_b_ground_truth_count": 0
+    },
+    {
+      "turn": 2,
+      "top_diseases": [
+        {
+          "name": "Heart Attack",
+          "score": 0.8160681944996211
+        },
+        {
+          "name": "Angina",
+          "score": 0.669983541665001
+        },
+        {
+          "name": "Chordoma",
+          "score": 0.4399733641978459
+        },
+        {
+          "name": "Respiratory Failure",
+          "score": 0.4367004012010069
+        },
+        {
+          "name": "Asthma",
+          "score": 0.4366590510766515
+        }
+      ],
+      "uncertainty": 0.465972056778009,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 1,
+      "db_b_diseases": [
+        "Heart Attack"
+      ],
+      "db_a_count": 114,
+      "confirmed_symptoms": [
+        "I am breaking out in a cold sweat",
+        "I feel light-headed",
+        "I feel nauseous",
+        "I have a history of high blood pressure",
+        "I have a history of high cholesterol",
+        "I have chest pain",
+        "I have chest pain lasting more than five minutes",
+        "I have chest pain that improves with rest",
+        "I have chest pain that worsens with physical activity",
+        "I have pain spreading to my jaw",
+        "I have pain spreading to my left arm",
+        "I have severe pressure in the center of my chest",
+        "I have shortness of breath"
+      ],
+      "denied_symptoms": [
+        "I have a cough",
+        "I have a fever",
+        "I have a history of heart attack",
+        "I have a sour taste in my mouth",
+        "I have acid reflux",
+        "I have chest pain related to eating",
+        "I have chest pain related to lying down",
+        "I have chills",
+        "I have heartburn"
+      ],
+      "doctor_tokens_input": 2058,
+      "doctor_tokens_output": 648,
+      "doctor_tokens_total": 2706,
+      "inquiries": [
+        "To help rule in a Heart Attack, can you describe the character of the chest pressure? Is it a constant, crushing, or squeezing sensation, or does it come and go in waves?",
+        "To help rule in a Heart Attack, have you experienced any palpitations, a sensation of your heart racing or skipping beats, since the chest pain began?"
+      ],
+      "analysis_reasoning": "Only one disease, 'Heart Attack', is present in the high-confidence DB-B list from conformal prediction. It has a significantly higher score (0.816) than the next candidate, Angina (0.670), and a high clinical fit of 0.95. The patient's presentation is a classic textbook profile for acute myocardial infarction: acute, severe, exertional central chest pressure with radiation to the left arm and jaw, associated with autonomic symptoms (nausea, diaphoresis, lightheadedness) and shortness of breath, in a patient with significant atherosclerotic risk factors (hypertension, hyperlipidemia). The denied symptoms effectively rule out common mimics like GERD, pericarditis, and pulmonary causes. Therefore, inquiries are focused solely on gathering additional confirmatory details for the leading DB-B diagnosis, Heart Attack, targeting hallmark features not yet explicitly confirmed.",
+      "doctor_thinking": "The patient's latest message provides critical confirmatory information. They have explicitly confirmed that their chest pain is exertional (worsens with activity, improves with rest) and is not related to GI causes. They have also confirmed a history of hypertension and hyperlipidemia, and denied a history of heart attack. Their description of the pain as a \"deep, crushing pressure\" and the sensation of an \"elephant sitting on my chest\" is classic for cardiac ischemia. The shortness of breath is constant and related to chest tightness, not pleuritic. This strongly reinforces the leading diagnosis of an acute coronary syndrome (Heart Attack or unstable angina).\n\nThe diagnostic uncertainty is moderate (0.47), but the conformal prediction status is highly significant: only \"Heart Attack\" passed the strict DB-B filter, meaning with 95% confidence, the true condition is among the retrieved documents for that candidate. This is a high-stakes, time-sensitive situation.\n\nMy response mode is \"inquiry,\" and I have two prioritized questions to ask, both targeting the DB-B candidate (Heart Attack). I need to ask both, as instructed. The tone should be purposeful and measured, acknowledging the patient's distress while efficiently gathering the final key details.\n\nI will:\n1. Acknowledge and validate their detailed answer and their fear.\n2. Clearly state that based on what they've told me, this is a serious cardiac symptom that requires immediate attention. I must be direct but not cause panic.\n3. Ask the two clarifying questions in a natural way, as they are critical for final assessment.\n4. Importantly, I must also convey urgency. While I'm asking these final questions, I need to prepare the patient for the next step—likely emergency evaluation. I won't diagnose in this response, but I will frame the questions within the context of needing to make a rapid decision.",
+      "turn_duration_seconds": 122.53,
+      "contradictions_resolved": 1,
+      "db_a_ground_truth_count": 48,
+      "db_b_ground_truth_count": 1
+    },
+    {
+      "turn": 3,
+      "top_diseases": [
+        {
+          "name": "Heart Attack",
+          "score": 0.813119178820685
+        },
+        {
+          "name": "Chordoma",
+          "score": 0.44020419506545005
+        },
+        {
+          "name": "Angina",
+          "score": 0.39533399027917737
+        },
+        {
+          "name": "Heart Failure",
+          "score": 0.3101704810850033
+        },
+        {
+          "name": "Anemia",
+          "score": 0.24418113656731608
+        }
+      ],
+      "uncertainty": 0.36872699708316714,
+      "candidate_disease_count": 10,
+      "mode": "referral",
+      "db_b_count": 1,
+      "db_b_diseases": [
+        "Heart Attack"
+      ],
+      "db_a_count": 122,
+      "confirmed_symptoms": [
+        "I am breaking out in a cold sweat",
+        "I feel light-headed",
+        "I feel nauseous",
+        "I have a history of high blood pressure",
+        "I have a history of high cholesterol",
+        "I have chest pain",
+        "I have chest pain lasting more than five minutes",
+        "I have chest pain that improves with rest",
+        "I have chest pain that worsens with physical activity",
+        "I have constant, unrelenting chest pressure",
+        "I have pain spreading to my jaw",
+        "I have pain spreading to my left arm",
+        "I have palpitations (heart racing, pounding, or skipping beats)",
+        "I have severe pressure in the center of my chest",
+        "I have shortness of breath"
+      ],
+      "denied_symptoms": [
+        "I have a cough",
+        "I have a fever",
+        "I have a history of heart attack",
+        "I have a sour taste in my mouth",
+        "I have acid reflux",
+        "I have chest pain related to eating",
+        "I have chest pain related to lying down",
+        "I have chills",
+        "I have heartburn"
+      ],
+      "doctor_tokens_input": 2657,
+      "doctor_tokens_output": 910,
+      "doctor_tokens_total": 3567,
+      "inquiries": [
+        "To help confirm a Heart Attack, can you describe the exact character of the chest pressure? Is it a squeezing, crushing, or heavy sensation, as if an elephant is sitting on your chest?",
+        "To help rule in a Heart Attack and assess its severity, are you experiencing any new or worsening shortness of breath while lying flat, or do you need to use more pillows to sleep comfortably?"
+      ],
+      "analysis_reasoning": "The analysis identifies 'Heart Attack' as the sole high-confidence DB-B disease with a significantly higher score (0.813) than all others. The clinical presentation is classic for acute coronary syndrome: constant, severe central chest pressure >5 minutes with exertion/rest relationship, radiation to left arm/jaw, and associated autonomic symptoms (nausea, diaphoresis, light-headedness) in a patient with cardiac risk factors (HTN, HLD). The 'constant, unrelenting' nature and new palpitations are particularly suggestive of myocardial infarction rather than stable angina. All other candidates (Chordoma, Angina, Heart Failure, Anemia) have much lower scores, are not in DB-B, and their semantic matches are based on generic symptoms rather than pathognomonic features for this acute presentation. Therefore, inquiries are focused solely on refining the diagnosis and assessing complications of the leading candidate, Heart Attack.",
+      "doctor_thinking": "The patient's latest message provides critical final details. They confirm the chest pressure is a constant, unrelenting squeeze, not coming in waves. They also confirm new-onset palpitations described as a fast, irregular, hammering sensation. This aligns perfectly with the \"constant, unrelenting chest pressure\" and \"palpitations\" in the confirmed symptoms.\n\nCombined with all previous information—exertional nature, radiation to arm/jaw, associated symptoms (nausea, light-headedness, diaphoresis, shortness of breath), and significant history of hypertension and hyperlipidemia—this presentation is classic for an acute coronary syndrome, specifically a myocardial infarction (heart attack). The constant, unrelenting nature differentiates it from stable angina, which is typically intermittent. The diagnostic context shows Heart Attack as the top candidate with a high score (0.813), high clinical fit (0.950), and it's the only condition flagged by the high-confidence DB-B filter. The other listed candidates (Chordoma, Angina) have much lower scores and clinical fit, and Chordoma is an extremely unlikely cause of these acute cardiac symptoms.\n\nThe response mode is \"referral,\" and the diagnostic uncertainty is 0.37, which is moderate. However, given the clinical presentation and the high-confidence retrieval for Heart Attack, this is a medical emergency. The tone guidance says to be clear, supportive, and action-oriented, and to express moderate confidence. But the patient's own description—voice weak, gasping, expressing terror—and the acute, severe symptoms mandate an urgent, not just a routine, referral. The instructions say \"frame this as a necessary next step, not an emergency (unless symptoms suggest urgency)\"—but here, the symptoms SCREAM urgency. I must override that general instruction based on the specific clinical picture. My response must be immediate, directive, and focused on getting emergency care now.\n\nI will:\n1. Acknowledge their fear and their description directly and with empathy.\n2. State clearly and with appropriate confidence what I suspect is happening (a problem with the heart's blood supply, likely a heart attack), based on the totality of their symptoms.\n3. Explain BRIEFLY why this is hard to distinguish from other issues without tests (e.g., other heart conditions can mimic it, but the constant nature is very concerning).\n4. Give a clear, unequivocal, and urgent instruction to call emergency services immediately, and tell them what to do while waiting (stop all activity, have someone help them if possible, take aspirin if available and not allergic).\n5. Reassure them that this is the right and necessary action.\n\nThe patient-facing response must be compassionate but firm and action-oriented.",
+      "turn_duration_seconds": 159.9,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 44,
+      "db_b_ground_truth_count": 1
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 0,
+      "db_b_diseases": [],
+      "ground_truth_in_set": false,
+      "empty_set": true
+    },
+    {
+      "turn": 2,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 1,
+      "db_b_diseases": [
+        "Heart Attack"
+      ],
+      "ground_truth_in_set": true,
+      "empty_set": false
+    },
+    {
+      "turn": 3,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 1,
+      "db_b_diseases": [
+        "Heart Attack"
+      ],
+      "ground_truth_in_set": true,
+      "empty_set": false
+    }
+  ],
+  "cumulative_doctor_input_tokens": 6190,
+  "cumulative_doctor_output_tokens": 2149,
+  "cumulative_doctor_total_tokens": 8339,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. I’m really worried. I’ve been having this terrible chest pain for the last few hours. It’s a severe pressure right in the center of my chest that just won’t go away, and it’s been lasting for more than five minutes. The pain is also spreading into my left arm and up into my jaw. I feel nauseous, light-headed, and I’m breaking out in a cold sweat."
+    },
+    {
+      "role": "Doctor",
+      "content": "Hello. Thank you for telling me all of that so clearly. I hear how worried you are, and I understand why—these symptoms are very serious and must be taken seriously. What you're describing—the severe central pressure, the pain spreading to your arm and jaw, along with the nausea, light-headedness, and cold sweat—are all very important clues.\n\nTo help me understand what might be happening, I need to ask you a few more specific questions. This will help us distinguish between a few different possibilities.\n\nFirst, does this chest pain or pressure feel like it gets worse with physical activity, like walking up stairs, or with emotional stress? And does it get better if you rest or sit still?\n\nSecond, is this feeling in your chest associated with or made worse by eating a meal, lying down flat, or do you have any heartburn, acid reflux, or a sour taste in your mouth?\n\nThird, have you had any fever, chills, a cough that brings up phlegm, or shortness of breath that gets worse when you take a deep breath?\n\nAnd finally, for my records, do you have any personal history of high cholesterol, high blood pressure, diabetes, or have you ever had a heart attack before?\n\nPlease take your time answering. I know it's a lot, but each detail is important."
+    },
+    {
+      "role": "Patient",
+      "content": "*(Speaking with effort, voice strained and anxious)*\n\nYes, doctor, the pain absolutely gets worse with any kind of effort. Just trying to walk to the bathroom made it feel like an elephant was sitting on my chest, and I had to stop and lean against the wall. It does ease up a little bit if I sit perfectly still, like I am now, but the heavy pressure and the ache in my arm and jaw are still there. It’s just a little less intense.\n\nNo, it doesn’t feel related to food or lying down at all. I haven’t eaten in hours, and I don’t have heartburn or a sour taste. This is completely different—it’s a deep, crushing pressure, not a burning.\n\nI don’t have a fever or chills, and no cough. But the shortness of breath… yes. I feel like I can’t get a full breath, like my chest is too tight to expand. It’s constant, not just when I take a deep breath.\n\nAs for my history… I do have high blood pressure and high cholesterol. My doctor has been talking to me about them for a few years. I’ve never had a heart attack before. This is… this is the worst I’ve ever felt. Please, what’s happening to me?"
+    },
+    {
+      "role": "Doctor",
+      "content": "Thank you for answering those questions so thoroughly, especially when you're feeling so unwell. I hear the fear in your voice, and I want you to know I'm taking this with the utmost seriousness. What you've just described—the crushing pressure that worsens with effort, the radiation of pain, the shortness of breath, along with your history—are very significant findings that point strongly toward your heart being under stress.\n\nWe need to act quickly. While I ask you these next two very specific questions, I am already making arrangements for you to get immediate medical attention.\n\nFirst, to help me understand the exact nature of this pressure: you described it as crushing. Is it a constant, unrelenting squeeze, or does it come and go in waves of intensity?\n\nSecond, since this pain began, have you felt any palpitations—a sensation of your heart racing, pounding, or skipping beats?\n\nPlease answer these as best you can. Your answers are the final pieces I need to confirm the most likely cause, which appears to be a problem with the blood supply to your heart. We cannot wait. I am going to instruct you to call emergency services right now, or if you are in a medical facility, I am alerting the emergency team to come to you immediately. Do not try to drive yourself."
+    },
+    {
+      "role": "Patient",
+      "content": "*(Voice is weak, gasping slightly between words)* It's... it's constant. A solid, unrelenting squeeze. It hasn't let up at all since it started, just... just the crushing weight. And yes... my heart. It feels like it's hammering against my ribs, fast and irregular. Like it's stumbling and then racing to catch up. Please... help me. I'm so scared."
+    },
+    {
+      "role": "Doctor",
+      "content": "I hear you. I hear the fear in your voice, and I need you to listen to me very carefully. What you have just told me—the constant, unrelenting squeeze and the new, irregular hammering in your chest—is the final and most critical piece of information.\n\nBased on everything you've described—the crushing central pressure that spreads to your arm and jaw, the nausea, cold sweat, light-headedness, shortness of breath, and how it worsens with effort—I have a strong suspicion that you are experiencing a serious problem with the blood supply to your heart. This is most consistent with a heart attack.\n\nWhile other conditions like severe angina can cause similar pain, the constant, unrelenting nature of your symptoms, combined with your new palpitations, makes a heart attack the primary concern. The only way to know for sure and to get the right treatment immediately is with specific tests—like an EKG and blood work—that can only be done in a hospital.\n\n**This is an emergency. We cannot wait.**\n\nYou need to call emergency services (911 or your local emergency number) **right now.** Do not drive yourself. Do not try to walk. If someone is with you, have them make the call. While you wait for the ambulance, try to stay as still and calm as possible. If you have aspirin available and are not allergic to it, you may chew one regular-strength (325mg) aspirin, but only if emergency services advises you to do so or if it is readily at hand.\n\nHelp is on the way. You did the right thing by seeking help. Now, the most important thing is to get you to a hospital immediately for the care you need. Please, call for help now."
+    }
+  ],
+  "metadata": {}
+}

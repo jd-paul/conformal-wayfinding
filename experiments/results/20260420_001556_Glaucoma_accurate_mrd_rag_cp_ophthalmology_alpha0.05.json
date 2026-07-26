@@ -1,0 +1,104 @@
+{
+  "session_id": "20260420_001556_Glaucoma_accurate_mrd_rag_cp_ophthalmology_alpha0.05",
+  "timestamp": "2026-04-20T00:15:56.558426",
+  "disease": "Glaucoma",
+  "domain": "ophthalmology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.05,
+  "analyzer_variant": null,
+  "final_mode": "inquiry",
+  "total_turns": 1,
+  "converged": false,
+  "top1_correct": false,
+  "top5_correct": false,
+  "mrr": 0.0,
+  "final_rank_of_truth": null,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Retinitis Pigmentosa",
+          "score": 0.8611426018534943
+        },
+        {
+          "name": "Cataract",
+          "score": 0.7277114749954596
+        },
+        {
+          "name": "Acute Zonal Occult Outer Retinopathy",
+          "score": 0.6022313122667635
+        },
+        {
+          "name": "Childhood Craniopharyngioma",
+          "score": 0.5986524658395052
+        },
+        {
+          "name": "Bradyopsia",
+          "score": 0.5808966079142568
+        }
+      ],
+      "uncertainty": 0.4649287401212294,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 2,
+      "db_b_diseases": [
+        "Cataract Congenital Volkmann Type",
+        "Childhood Craniopharyngioma"
+      ],
+      "db_a_count": 65,
+      "confirmed_symptoms": [
+        "I have blurred vision",
+        "I have gradual loss of peripheral vision over the past few months",
+        "I have increased sensitivity to bright lights"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1366,
+      "doctor_tokens_output": 590,
+      "doctor_tokens_total": 1956,
+      "inquiries": [
+        "To help rule in or out Childhood Craniopharyngioma, have you experienced any new or worsening headaches, particularly in the morning, or episodes of nausea and vomiting?",
+        "To further assess for Childhood Craniopharyngioma, have you noticed any changes in your energy levels, weight, thirst, urination frequency, or growth (if applicable)?",
+        "To help rule in or out Cataract Congenital Volkmann Type, were you born with any known eye problems or cataracts, and have you had any eye surgeries in childhood?"
+      ],
+      "analysis_reasoning": "Two diseases are flagged as DB-B (high-confidence candidates from conformal prediction): Childhood Craniopharyngioma and Cataract Congenital Volkmann Type. Per the instructions, 1-2 specific clarifying questions are generated for each DB-B disease. For Childhood Craniopharyngioma, the first question targets the hallmark symptom of morning headache/vomiting from increased intracranial pressure. The second question targets endocrine dysfunction (e.g., diabetes insipidus, growth hormone deficiency), a key differentiator from purely ocular conditions. For Cataract Congenital Volkmann Type, a single question targeting its congenital nature and surgical history is sufficient, as its very low clinical fit and the patient's presentation of 'gradual loss over the past few months' make it a less likely candidate. The top DB-A disease, Retinitis Pigmentosa, remains a strong differential but is not a DB-B disease, so questions are not generated for it at this stage.",
+      "doctor_thinking": "The patient has presented with the classic triad of symptoms for several ophthalmological conditions: gradual loss of peripheral vision, blurred vision, and photophobia (sensitivity to light). The diagnostic system shows high uncertainty (0.46), meaning we're still in the information-gathering phase.\n\nThe top candidate is Retinitis Pigmentosa (score 0.861), which fits the symptom profile perfectly. However, the strict conformal filter (DB-B) has flagged Childhood Craniopharyngioma as a high-confidence candidate that requires specific clarification. This is interesting because while its overall score is lower (0.599), the system has high confidence based on retrieved documents that the true condition might be among those retrieved, and this one stands out in that filter.\n\nThe instructions are clear: I need to ask ALL the provided questions that apply to different diseases from the DB-B list. The prioritized questions target:\n1. Childhood Craniopharyngioma (headaches, nausea/vomiting)\n2. Childhood Craniopharyngioma (endocrine symptoms: energy, weight, thirst, etc.)\n3. Cataract Congenital Volkmann Type (congenital eye problems/surgery)\n\nCataract Congenital Volkmann Type wasn't in the top 5 listed, but it's mentioned in the questions, suggesting it might be another DB-B candidate. I need to ask about it.\n\nSo I have three questions to incorporate. Since questions 1 and 2 target the same disease (Childhood Craniopharyngioma), I can combine them logically. Question 3 targets a different condition, so I should ask it separately.\n\nMy tone should be purposeful and measured, acknowledging the patient's concern while explaining we need to explore some specific possibilities. I should not re-ask about confirmed symptoms. I'll start by validating their message, then move into the clarifying questions.\n\nPatient's latest message is their initial presentation, so I'll acknowledge their concern and explain the need for more information.",
+      "turn_duration_seconds": 78.79,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 2,
+      "db_b_ground_truth_count": 0
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 2,
+      "db_b_diseases": [
+        "Cataract Congenital Volkmann Type",
+        "Childhood Craniopharyngioma"
+      ],
+      "ground_truth_in_set": false,
+      "empty_set": false
+    }
+  ],
+  "cumulative_doctor_input_tokens": 1366,
+  "cumulative_doctor_output_tokens": 590,
+  "cumulative_doctor_total_tokens": 1956,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. I've been having some trouble with my vision that's been worrying me. Over the past few months, I've noticed a gradual loss of my peripheral vision—things off to the side are getting harder to see. It's also made my vision seem a bit blurred overall, and I've become more sensitive to bright lights."
+    },
+    {
+      "role": "Doctor",
+      "content": "Thank you for explaining that so clearly. I understand how worrying these changes in your vision must be. What you're describing—the gradual loss of side vision, overall blurriness, and increased sensitivity to light—gives us important clues. To understand the root cause better, I need to ask a few more specific questions. This will help us distinguish between different possible conditions.\n\nFirst, I'd like to ask about some other symptoms that can sometimes accompany vision changes like yours. Have you experienced any new or worsening headaches, particularly ones that are worse in the morning, or any episodes of nausea and vomiting? Also, have you noticed any changes in your energy levels, weight, thirst, how often you need to urinate, or, if it applies, your growth?\n\nSecondly, to help complete the picture, were you born with any known eye problems or cataracts, and did you have any eye surgeries during childhood?",
+      "thinking": "The patient has presented with the classic triad of symptoms for several ophthalmological conditions: gradual loss of peripheral vision, blurred vision, and photophobia (sensitivity to light). The diagnostic system shows high uncertainty (0.46), meaning we're still in the information-gathering phase.\n\nThe top candidate is Retinitis Pigmentosa (score 0.861), which fits the symptom profile perfectly. However, the strict conformal filter (DB-B) has flagged Childhood Craniopharyngioma as a high-confidence candidate that requires specific clarification. This is interesting because while its overall score is lower (0.599), the system has high confidence based on retrieved documents that the true condition might be among those retrieved, and this one stands out in that filter.\n\nThe instructions are clear: I need to ask ALL the provided questions that apply to different diseases from the DB-B list. The prioritized questions target:\n1. Childhood Craniopharyngioma (headaches, nausea/vomiting)\n2. Childhood Craniopharyngioma (endocrine symptoms: energy, weight, thirst, etc.)\n3. Cataract Congenital Volkmann Type (congenital eye problems/surgery)\n\nCataract Congenital Volkmann Type wasn't in the top 5 listed, but it's mentioned in the questions, suggesting it might be another DB-B candidate. I need to ask about it.\n\nSo I have three questions to incorporate. Since questions 1 and 2 target the same disease (Childhood Craniopharyngioma), I can combine them logically. Question 3 targets a different condition, so I should ask it separately.\n\nMy tone should be purposeful and measured, acknowledging the patient's concern while explaining we need to explore some specific possibilities. I should not re-ask about confirmed symptoms. I'll start by validating their message, then move into the clarifying questions.\n\nPatient's latest message is their initial presentation, so I'll acknowledge their concern and explain the need for more information."
+    }
+  ],
+  "metadata": {}
+}

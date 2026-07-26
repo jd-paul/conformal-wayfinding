@@ -1,0 +1,442 @@
+{
+  "session_id": "20260419_123243_Heart_Failure_accurate_mrd_rag_cp_cardiology_alpha0.05",
+  "timestamp": "2026-04-19T12:32:43.222467",
+  "disease": "Heart Failure",
+  "domain": "cardiology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.05,
+  "analyzer_variant": null,
+  "final_mode": "inquiry",
+  "total_turns": 6,
+  "converged": false,
+  "top1_correct": false,
+  "top5_correct": false,
+  "mrr": 0.0,
+  "final_rank_of_truth": null,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Chronic Atrial And Intestinal Dysrhythmia",
+          "score": 0.5785730863282731
+        },
+        {
+          "name": "Arrhythmogenic Right Ventricular Cardiomyopathy",
+          "score": 0.5779639555026646
+        },
+        {
+          "name": "Atrial Fibrillation",
+          "score": 0.5721418490743928
+        },
+        {
+          "name": "Anemia",
+          "score": 0.5713593094605419
+        },
+        {
+          "name": "Copd",
+          "score": 0.5713006640824032
+        }
+      ],
+      "uncertainty": 0.8259016662543486,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 0,
+      "db_b_diseases": [],
+      "db_a_count": 85,
+      "confirmed_symptoms": [
+        "I feel run down",
+        "I get short of breath from normal activities like walking around the house or climbing stairs",
+        "I get tired",
+        "My ankles and feet swell up by the end of the day"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1563,
+      "doctor_tokens_output": 753,
+      "doctor_tokens_total": 2316,
+      "inquiries": [
+        "To help rule in or out Chronic Atrial And Intestinal Dysrhythmia, have you experienced any significant abdominal pain, bloating, constipation, or episodes where your intestines seem to stop moving (pseudo-obstruction)?",
+        "To help distinguish Heart Failure from other causes, do you ever wake up at night feeling suddenly short of breath, or need to prop yourself up with extra pillows to breathe comfortably while lying flat?",
+        "To help rule in or out Anemia, have you noticed any unusual paleness of your skin or gums, or have you had any recent blood tests showing low iron, B12, or folic acid levels?",
+        "To help differentiate COPD from cardiac causes of shortness of breath, do you have a chronic cough that produces phlegm, and is your shortness of breath worse at rest or consistently present, rather than just with activity?",
+        "To help evaluate for Arrhythmogenic Right Ventricular Cardiomyopathy, have you ever experienced episodes of a racing, fluttering, or irregular heartbeat (palpitations), or has anyone in your immediate family had sudden cardiac death or a diagnosis of cardiomyopathy?"
+      ],
+      "analysis_reasoning": "No high-confidence DB-B diseases were identified by the conformal prediction filter. Therefore, questions are generated to differentiate between the top 5 DB-A diseases, which all have very similar scores and present with the same core symptoms of fatigue, exertional dyspnea, and bilateral edema. The questions target the most distinctive, high-IDF differentiating symptoms for each condition: intestinal dysmotility for Chronic Atrial And Intestinal Dysrhythmia; orthopnea/paroxysmal nocturnal dyspnea for Heart Failure; signs of nutritional deficiency and pallor for Anemia; chronic productive cough and bronchodilator use for COPD; and personal/family history of arrhythmias for ARVC. This approach efficiently narrows the broad differential of heart failure mimic syndromes.",
+      "doctor_thinking": "The patient's latest message is their initial presentation, describing the symptoms already listed in the profile: fatigue, exertional dyspnea with minimal activity, and bilateral lower extremity edema that worsens as the day goes on. This is a classic presentation that could point to several cardiac conditions (like heart failure, atrial fibrillation, cardiomyopathy) or systemic conditions (like anemia, COPD). The diagnostic uncertainty is high (0.83), meaning we are far from certain.\n\nThe system has prioritized five clarifying questions, each targeting a different candidate condition from the broader retrieval. Since no diseases passed the strict conformal filter (DB-B), we are working from symptom overlap alone. My role is to gather more information to help differentiate between these possibilities. I need to ask all the provided questions, as each targets a different disease. I can ask several in one turn, as instructed, since diagnostic accuracy is critical.\n\nI should start by acknowledging the patient's message and validating their experience. Then, I can explain that their symptoms could have several causes and that I need to ask some more specific questions to narrow things down. I'll then ask the questions in a conversational, empathetic way, using precise terminology but explaining it if needed. The tone should be exploratory and humble, as we are early in the process.\n\nThe questions cover:\n1. Chronic Atrial And Intestinal Dysrhythmia (abdominal symptoms)\n2. Heart Failure (paroxysmal nocturnal dyspnea, orthopnea) - Note: \"Heart Failure\" wasn't in the top 5 candidates listed, but the question is provided to distinguish it from other causes. I should still ask it.\n3. Anemia (pallor, known deficiencies)\n4. COPD (chronic productive cough, dyspnea pattern)\n5. Arrhythmogenic Right Ventricular Cardiomyopathy (palpitations, family history)\n\nI'll combine them into a natural flow.",
+      "turn_duration_seconds": 116.79,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 5,
+      "db_b_ground_truth_count": 0
+    },
+    {
+      "turn": 2,
+      "top_diseases": [
+        {
+          "name": "Heart Failure",
+          "score": 0.769423792639323
+        },
+        {
+          "name": "Arrhythmogenic Right Ventricular Cardiomyopathy",
+          "score": 0.5156999210666013
+        },
+        {
+          "name": "Copd",
+          "score": 0.45500169540551505
+        },
+        {
+          "name": "Atrial Fibrillation",
+          "score": 0.44143644184643477
+        },
+        {
+          "name": "Cardiomyopathy",
+          "score": 0.44022701477341575
+        }
+      ],
+      "uncertainty": 0.6042937188804518,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 0,
+      "db_b_diseases": [],
+      "db_a_count": 92,
+      "confirmed_symptoms": [
+        "I feel a sort of pressure in my chest and get short of breath when lying flat",
+        "I feel run down",
+        "I get short of breath from normal activities like walking around the house or climbing stairs",
+        "I get tired",
+        "I have a cough that's worse in the morning",
+        "I need to sleep propped up on at least three pillows to breathe easily",
+        "My ankles and feet swell up by the end of the day",
+        "My cough brings up some phlegm, which is usually clear or a little whitish",
+        "My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still",
+        "Shortness of breath is worse with activity"
+      ],
+      "denied_symptoms": [
+        "I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid",
+        "I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops",
+        "I wake up suddenly in the middle of the night feeling like I can't catch my breath",
+        "My skin or the inside of my mouth looks more pale than usual"
+      ],
+      "doctor_tokens_input": 2544,
+      "doctor_tokens_output": 730,
+      "doctor_tokens_total": 3274,
+      "inquiries": [
+        "To help differentiate Heart Failure from COPD and determine the underlying cause, have you ever been told you have a heart murmur, or have you had any history of heart valve problems, heart attacks, or heart infections?",
+        "To help rule in Arrhythmogenic Right Ventricular Cardiomyopathy (ARVC), do you have a family history of sudden cardiac death, unexplained fainting (syncope), or a diagnosis of cardiomyopathy in a close relative under the age of 50?",
+        "To help rule out COPD as the primary cause of your symptoms, what is your smoking history in terms of pack-years (e.g., 1 pack/day for 20 years = 20 pack-years), and have you had significant long-term exposure to dust, fumes, or air pollution?",
+        "To clarify the nature of your palpitations and help rule in Atrial Fibrillation, when you feel your heart fluttering, does your pulse feel irregularly irregular, or have you ever had an electrocardiogram (ECG) that showed an irregular rhythm?",
+        "To further investigate potential causes of Cardiomyopathy, have you ever received chemotherapy or radiation therapy to the chest, or do you have a history of excessive, long-term alcohol use?"
+      ],
+      "analysis_reasoning": "No high-confidence DB-B diseases were identified by the conformal prediction layer. Therefore, questions are generated to distinguish between the top 5 DB-A diseases, which all share significant symptom overlap (fatigue, dyspnea, edema, orthopnea, palpitations). Heart Failure is the leading candidate with the highest score and clinical fit. The key diagnostic task is to determine if HF is present and, if so, identify its etiology (e.g., ischemic, valvular, arrhythmia-induced, or a specific cardiomyopathy like ARVC) and to distinguish it from primary pulmonary disease like COPD. The inquiries target: 1) Etiology of HF (valvular, ischemic history), 2) Familial risk for ARVC, 3) Smoking/exposure history for COPD, 4) Characterization of palpitations for AF, and 5) Toxin exposure for other cardiomyopathies. All questions avoid already confirmed/denied symptoms.",
+      "doctor_thinking": "The patient has provided detailed answers that confirm several key symptoms and rule out others. The confirmed symptoms now include orthopnea (needing 3 pillows to sleep), paroxysmal nocturnal dyspnea denied, palpitations (fluttering/skipping beats), a productive morning cough with clear/white sputum, and exertional dyspnea. They also have a family history of paternal MI in late 60s, but no known cardiomyopathy or sudden cardiac death. No GI symptoms, pallor, or recent anemia workup.\n\nThis strongly reinforces Heart Failure as the leading candidate. The orthopnea, edema, exertional dyspnea, and now confirmed palpitations are classic. The morning cough could be related to pulmonary congestion. COPD remains a possibility given the chronic cough, but the orthopnea and edema point more strongly to cardiac origin. Arrhythmogenic Right Ventricular Cardiomyopathy (ARVC) is less likely without a strong family history of sudden death or syncope. Atrial Fibrillation could be a cause or consequence of heart failure. Cardiomyopathy is a broad category that includes heart failure.\n\nThe diagnostic uncertainty is 0.60, so we are still exploring. The response mode is inquiry, and I have a list of prioritized questions to ask. I need to ask all of them, as they target different diseases that passed the broader filter (DB-A). I should acknowledge the patient's thorough answers first, then move into the next set of questions in a conversational, empathetic way.\n\nTone should be exploratory and humble, using open-ended, gentle language. I'll briefly validate their detailed response, then ask the questions, turning the medical phrasing into natural conversation.",
+      "turn_duration_seconds": 156.45,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 30,
+      "db_b_ground_truth_count": 0
+    },
+    {
+      "turn": 3,
+      "top_diseases": [
+        {
+          "name": "Heart Failure",
+          "score": 0.741962276064259
+        },
+        {
+          "name": "Copd",
+          "score": 0.4598632709585333
+        },
+        {
+          "name": "Atrial Fibrillation",
+          "score": 0.4458739075975515
+        },
+        {
+          "name": "Heart Block",
+          "score": 0.4339194335544502
+        },
+        {
+          "name": "Hypotension",
+          "score": 0.4338574889255206
+        }
+      ],
+      "uncertainty": 0.5873079829504966,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 0,
+      "db_b_diseases": [],
+      "db_a_count": 104,
+      "confirmed_symptoms": [
+        "I feel a sort of pressure in my chest and get short of breath when lying flat",
+        "I feel run down",
+        "I get short of breath from normal activities like walking around the house or climbing stairs",
+        "I get tired",
+        "I have a cough that's worse in the morning",
+        "I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago",
+        "I need to sleep propped up on at least three pillows to breathe easily",
+        "My ankles and feet swell up by the end of the day",
+        "My cough brings up some phlegm, which is usually clear or a little whitish",
+        "My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still",
+        "Shortness of breath is worse with activity",
+        "When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one"
+      ],
+      "denied_symptoms": [
+        "I have a history of consuming a significant amount of alcohol regularly over many years",
+        "I have a history of problems with my heart valves",
+        "I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age",
+        "I have ever been told I have a heart murmur",
+        "I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before",
+        "I have ever had treatments like chemotherapy or radiation therapy to my chest area",
+        "I have had a past heart attack",
+        "I have had any heart infections",
+        "I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid",
+        "I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work",
+        "I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops",
+        "I wake up suddenly in the middle of the night feeling like I can't catch my breath",
+        "My skin or the inside of my mouth looks more pale than usual"
+      ],
+      "doctor_tokens_input": 3501,
+      "doctor_tokens_output": 946,
+      "doctor_tokens_total": 4447,
+      "inquiries": [
+        "To help differentiate Heart Failure from COPD, have you noticed that your shortness of breath is consistently worse when you are lying flat compared to when you are sitting up, or is it more related to specific triggers like cold air, strong smells, or allergens?",
+        "To help rule in or out COPD more definitively, do you experience wheezing (a whistling sound when you breathe out) or a feeling of tightness in your chest, especially during the day or with your morning cough?",
+        "To clarify the nature of your palpitations and help distinguish Atrial Fibrillation from other arrhythmias, when you feel the fluttering, if you check your pulse at your wrist, does it feel consistently fast and irregularly irregular (like a chaotic, unpredictable rhythm), or is it mostly normal with occasional extra beats or pauses?",
+        "To assess for potential causes of Cardiomyopathy other than smoking-related heart disease, have you ever been diagnosed with high blood pressure, thyroid problems, or a viral illness that affected your heart?",
+        "To further evaluate for Anemia despite the denied pallor, have you experienced any unusual bleeding recently, such as blood in your stool (which can appear black and tarry), nosebleeds, or bleeding gums?"
+      ],
+      "analysis_reasoning": "No DB-B diseases were identified via high-confidence conformal prediction. Therefore, inquiries are focused on differentiating the top 5 DB-A diseases: Heart Failure (score 0.742), COPD (0.460), Atrial Fibrillation (0.446), Cardiomyopathy (0.375), and Anemia (0.313). Heart Failure is the leading candidate with high clinical fit, but COPD is a strong contender given the smoking history. The key diagnostic challenge is distinguishing cardiac vs. pulmonary causes of dyspnea, edema, and cough, and clarifying the arrhythmia. Questions target the most powerful differentiators: the character of orthopnea (more cardiac) vs. trigger-based dyspnea (more pulmonary), the presence of wheezing (COPD), the rhythm pattern of palpitations (AFib vs. PVCs/PACs), other etiologies for cardiomyopathy, and occult bleeding for anemia.",
+      "doctor_thinking": "The patient has provided very clear and thorough answers to my previous set of questions. Let's integrate this new information.\n\n**Key Confirmations:**\n- No history of murmur, valve disease, MI, or heart infection. This makes primary valvular disease or prior ischemic cardiomyopathy less likely as a *known* cause, but doesn't rule out heart failure from other causes.\n- No significant family history of cardiomyopathy or sudden death. This lowers the prior probability of inherited cardiomyopathies.\n- **Significant 25-pack-year smoking history (quit 10 years ago).** This is a major risk factor for both COPD and ischemic heart disease (which can lead to heart failure). The office work history makes occupational lung disease less likely.\n- Palpitations are described as **\"occasional hard thump or a pause, like a skipped beat, followed by a stronger one.\"** This is a classic description of premature atrial or ventricular contractions (PACs/PVCs), not the \"irregularly irregular\" rhythm of atrial fibrillation. This makes atrial fibrillation less likely as the cause of his primary symptoms, though PACs/PVCs are very common in heart failure.\n- No prior ECG. This is important baseline information we need.\n- No significant alcohol history. This makes alcoholic cardiomyopathy less likely.\n\n**Current Clinical Picture:**\nThe symptoms (orthopnea, exertional dyspnea, fatigue, bilateral edema, palpitations) are highly suggestive of **heart failure**. The significant smoking history and chronic productive morning cough also keep **COPD** high on the differential, and the two conditions often coexist. The palpitation pattern is reassuring against sustained atrial fibrillation as a primary cause.\n\n**Diagnostic Uncertainty (0.59):** We are still in the information-gathering phase. The provided questions are designed to differentiate between the top candidates: Heart Failure, COPD, and to a lesser extent, to rule in/out other contributing factors (anemia, other causes of cardiomyopathy).\n\n**Tone:** Should be exploratory, humble, and empathetic. Acknowledge the detailed answers he's given.\n\n**Response Plan:**\n1. Acknowledge and validate his thoroughness.\n2. Transition to the next set of targeted questions. I must ask all the provided questions, as they target different diseases that passed the broader filter (DB-A). I can ask them in a conversational, grouped way.\n   - Questions 1 & 2 target COPD vs. Heart Failure.\n   - Question 3 targets the nature of the arrhythmia (Atrial Fibrillation vs. PACs/PVCs).\n   - Question 4 targets other causes of Cardiomyopathy/Heart Failure.\n   - Question 5 targets Anemia as a potential contributor to fatigue/dyspnea.\n3. I will not re-ask about confirmed or denied symptoms (e.g., we already know about orthopnea and the cough description).\n4. I'll phrase the questions naturally, using the precise terminology provided but in a conversational wrapper.",
+      "turn_duration_seconds": 200.32,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 40,
+      "db_b_ground_truth_count": 0
+    },
+    {
+      "turn": 4,
+      "top_diseases": [],
+      "uncertainty": 1.0,
+      "candidate_disease_count": 0,
+      "mode": "inquiry",
+      "db_b_count": 0,
+      "db_b_diseases": [],
+      "db_a_count": 125,
+      "confirmed_symptoms": [
+        "I feel a sort of pressure in my chest and get short of breath when lying flat",
+        "I feel run down",
+        "I get short of breath from normal activities like walking around the house or climbing stairs",
+        "I get tired",
+        "I have a cough that's worse in the morning",
+        "I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years",
+        "I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago",
+        "I need to sleep propped up on at least three pillows to breathe easily",
+        "I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it",
+        "My ankles and feet swell up by the end of the day",
+        "My cough brings up some phlegm, which is usually clear or a little whitish",
+        "My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still",
+        "Shortness of breath is worse with activity",
+        "The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up",
+        "When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one"
+      ],
+      "denied_symptoms": [
+        "I experience wheezing (a whistling sound when I breathe out)",
+        "I have a history of consuming a significant amount of alcohol regularly over many years",
+        "I have a history of problems with my heart valves",
+        "I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age",
+        "I have ever been diagnosed with thyroid problems",
+        "I have ever been told I have a heart murmur",
+        "I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before",
+        "I have ever had treatments like chemotherapy or radiation therapy to my chest area",
+        "I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums",
+        "I have had a past heart attack",
+        "I have had a significant viral illness that I was told might have affected my heart",
+        "I have had any heart infections",
+        "I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid",
+        "I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work",
+        "I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops",
+        "I wake up suddenly in the middle of the night feeling like I can't catch my breath",
+        "My shortness of breath is triggered by cold air, strong smells, or allergens",
+        "My skin or the inside of my mouth looks more pale than usual"
+      ],
+      "doctor_tokens_input": 3394,
+      "doctor_tokens_output": 612,
+      "doctor_tokens_total": 4006,
+      "inquiries": [
+        "Could you describe your symptoms in more detail?"
+      ],
+      "analysis_reasoning": "Error during analysis: Failed to parse AnalysisResult from completion {\"scored_diseases\": [{\"name\": \"Heart Failure\", \"score\": 0.773, \"total_symptoms\": 81, \"matching_symptoms\": [\"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.407, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [\"hiv_associated_cardiomyopathy\", \"pitting_edema\", \"bnp_elevation\", \"chemotherapy_toxicity\", \"left_heart_failure\", \"radiation_toxicity\", \"heart_valve_disease\", \"receding_gums\", \"echocardiogram_abnormality\", \"ldl_elevation\"], \"evidence_summary\": \"Strong clinical fit (0.95). High symptom match with classic signs of heart failure: orthopnea (3-pillow elevation), exertional dyspnea, bilateral lower extremity edema, and fatigue. History of hypertension (poorly controlled) and significant smoking are major risk factors. Palpitations are present but pattern suggests premature beats rather than sustained arrhythmia. Paroxysmal nocturnal dyspnea is denied, which is atypical but not exclusionary.\"}, {\"name\": \"Arrhythmia\", \"score\": 0.583, \"total_symptoms\": 33, \"matching_symptoms\": [\"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.182, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [], \"evidence_summary\": \"Moderate clinical fit (0.70). Palpitations described as fluttering/skipping with a pattern of 'hard thump/pause/stronger beat' is highly suggestive of premature ventricular contractions (PVCs) or other ectopy. However, the prominent symptoms of orthopnea, edema, and exertional dyspnea are more indicative of an underlying structural issue (like heart failure) causing secondary arrhythmia, rather than a primary arrhythmia syndrome.\"}, {\"name\": \"Atrial Fibrillation\", \"score\": 0.51, \"total_symptoms\": 27, \"matching_symptoms\": [\"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.111, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [], \"evidence_summary\": \"Moderate clinical fit (0.60). Hypertension and age are risk factors for AFib. The description of 'fluttering' is consistent with AFib, but the specific pattern of 'occasional hard thump/pause/stronger beat' is more classic for premature beats (PVCs/PACs). The absence of a history of palpitations described as a consistently irregular, rapid heartbeat lowers the likelihood of sustained AFib as the primary issue, though it could be paroxysmal.\"}, {\"name\": \"Copd\", \"score\": 0.461, \"total_symptoms\": 35, \"matching_symptoms\": [\"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.457, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [], \"evidence_summary\": \"Moderate clinical fit (0.50). Significant smoking history (25 pack-years) and chronic productive morning cough are classic for COPD. However, the pronounced orthopnea (specifically worse when lying flat), bilateral edema, and description of chest 'pressure' are less typical for isolated COPD and strongly point toward concomitant cardiac involvement (e.g., cor pulmonale or heart failure). Wheezing is denied.\"}, {\"name\": \"Heart Attack\", \"score\": 0.459, \"total_symptoms\": 83, \"matching_symptoms\": [\"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.446, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [], \"evidence_summary\": \"Moderate clinical fit (0.50). Hypertension and smoking are major risk factors for coronary artery disease and MI. Symptoms like chest pressure/tightness and dyspnea can occur in MI. However, the patient denies a history of heart attack, and the symptoms (orthopnea, chronic edema) suggest a more chronic, progressive process like heart failure rather than an acute ischemic event. The chest discomfort is described as occurring 'especially when I've overdone it,' which could be angina, but is not the classic acute, severe, crushing pain of MI.\"}], \"inquiries\": [\"To help differentiate Heart Failure from COPD, have you ever been diagnosed with or treated for a condition called 'cor pulmonale' or right-sided heart failure, which can sometimes develop from severe lung disease?\"]}. Got: 1 validation error for AnalysisResult\nreasoning\n  Field required [type=missing, input_value={'scored_diseases': [{'na... severe lung disease?\"]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE ",
+      "doctor_thinking": "The patient's latest message provides crucial information that strongly points towards a cardiac etiology for their symptoms, specifically heart failure. They confirm that orthopnea (shortness of breath when lying flat) is a consistent and specific symptom, relieved by sitting up or propping up with pillows. They also confirm a history of hypertension, which has been poorly controlled due to inconsistent medication adherence over the last couple of years. This is a major risk factor for the development of heart failure. They deny wheezing, which slightly reduces the likelihood of pure COPD/asthma, though the smoking history and productive cough keep COPD in the differential. They describe chest tightness with exertion, which could be angina or simply dyspnea. They deny unusual bleeding, which helps rule out anemia as a contributing factor.\n\nThe combination of:\n- Exertional dyspnea\n- Orthopnea requiring 3 pillows (a classic sign of left heart failure)\n- Bilateral lower extremity edema (a sign of right heart failure/fluid overload)\n- Palpitations (premature beats)\n- A history of significant, poorly controlled hypertension\n- Significant smoking history (contributing to both cardiac and pulmonary risk)\n\nmakes congestive heart failure (likely due to hypertensive heart disease) the leading diagnosis. The palpitations pattern (pause followed by a stronger beat) is very typical of premature ventricular contractions (PVCs) or premature atrial contractions (PACs), which are common in heart failure and hypertension. COPD remains a strong consideration given the 25-pack-year history and chronic productive cough, and the two conditions often coexist.\n\nThe diagnostic uncertainty is high (1.00), so my tone needs to be exploratory and humble. The response mode is \"inquiry,\" and the system has provided a prioritized question: \"Could you describe your symptoms in more detail?\" This is a broad question, but given the strong cardiac clues, I can use it to gently steer the conversation towards gathering more specific details about the heart failure symptoms while maintaining an open, empathetic tone. I should acknowledge their latest information, validate the difficulty of managing chronic conditions like hypertension, and then ask a targeted, open-ended question to elicit more detail about the progression and nature of their symptoms.\n\nI will not re-ask about confirmed or denied symptoms from the profile.",
+      "turn_duration_seconds": 215.64,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 33,
+      "db_b_ground_truth_count": 0
+    },
+    {
+      "turn": 5,
+      "top_diseases": [],
+      "uncertainty": 1.0,
+      "candidate_disease_count": 0,
+      "mode": "inquiry",
+      "db_b_count": 0,
+      "db_b_diseases": [],
+      "db_a_count": 266,
+      "confirmed_symptoms": [
+        "Chest tightness after exertion takes ten to fifteen minutes of rest to ease up",
+        "I feel a sort of pressure in my chest and get short of breath when lying flat",
+        "I feel run down",
+        "I get short of breath from normal activities like walking around the house or climbing stairs",
+        "I get tired",
+        "I have a cough that's worse in the morning",
+        "I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years",
+        "I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago",
+        "I need to sleep propped up on at least three pillows to breathe easily",
+        "I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it",
+        "My ankle swelling is more noticeable now and present by mid-afternoon",
+        "My ankles and feet swell up by the end of the day",
+        "My cough brings up some phlegm, which is usually clear or a little whitish",
+        "My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still",
+        "My shortness of breath is triggered by less and less activity over the past few months",
+        "Shortness of breath is worse with activity",
+        "The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up",
+        "When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one"
+      ],
+      "denied_symptoms": [
+        "I experience wheezing (a whistling sound when I breathe out)",
+        "I have a history of consuming a significant amount of alcohol regularly over many years",
+        "I have a history of problems with my heart valves",
+        "I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age",
+        "I have ever been diagnosed with thyroid problems",
+        "I have ever been told I have a heart murmur",
+        "I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before",
+        "I have ever had treatments like chemotherapy or radiation therapy to my chest area",
+        "I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums",
+        "I have had a past heart attack",
+        "I have had a significant viral illness that I was told might have affected my heart",
+        "I have had any heart infections",
+        "I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid",
+        "I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work",
+        "I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops",
+        "I wake up suddenly in the middle of the night feeling like I can't catch my breath",
+        "My shortness of breath is triggered by cold air, strong smells, or allergens",
+        "My skin or the inside of my mouth looks more pale than usual"
+      ],
+      "doctor_tokens_input": 3823,
+      "doctor_tokens_output": 731,
+      "doctor_tokens_total": 4554,
+      "inquiries": [
+        "Could you describe your symptoms in more detail?"
+      ],
+      "analysis_reasoning": "Error during analysis: Failed to parse AnalysisResult from completion {\"scored_diseases\": [{\"name\": \"Heart Failure\", \"score\": 0.759, \"total_symptoms\": 81, \"matching_symptoms\": [\"Chest tightness after exertion takes ten to fifteen minutes of rest to ease up\", \"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankle swelling is more noticeable now and present by mid-afternoon\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"My shortness of breath is triggered by less and less activity over the past few months\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.1605, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [\"hiv_associated_cardiomyopathy\", \"pitting_edema\", \"bnp_elevation\", \"chemotherapy_toxicity\", \"left_heart_failure\", \"radiation_toxicity\", \"heart_valve_disease\", \"receding_gums\", \"echocardiogram_abnormality\", \"ldl_elevation\"], \"evidence_summary\": \"Strong clinical fit (0.95) with high symptom match (18/18). Key supporting features include orthopnea (3-pillow elevation), progressive exertional dyspnea, bilateral lower extremity edema, and palpitations in the context of longstanding, uncontrolled hypertension. The pattern is highly suggestive of cardiac decompensation.\"}, {\"name\": \"Copd\", \"score\": 0.518, \"total_symptoms\": 35, \"matching_symptoms\": [\"Chest tightness after exertion takes ten to fifteen minutes of rest to ease up\", \"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankle swelling is more noticeable now and present by mid-afternoon\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"My shortness of breath is triggered by less and less activity over the past few months\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.2286, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [], \"evidence_summary\": \"Moderate clinical fit (0.60). Supported by significant smoking history and chronic productive cough. However, the absence of wheezing and the presence of orthopnea, significant peripheral edema, and palpitations are less typical for isolated COPD and point toward a cardiac component.\"}, {\"name\": \"Coronary Heart Disease\", \"score\": 0.445, \"total_symptoms\": 24, \"matching_symptoms\": [\"Chest tightness after exertion takes ten to fifteen minutes of rest to ease up\", \"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankle swelling is more noticeable now and present by mid-afternoon\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"My shortness of breath is triggered by less and less activity over the past few months\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.2083, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [], \"evidence_summary\": \"Baseline clinical fit (0.50). A plausible underlying etiology for heart failure given risk factors (hypertension, smoking). The exertional chest tightness with prolonged recovery is suggestive of angina. However, the symptom complex is more consistent with the *consequences* of CHD (i.e., heart failure) rather than stable angina alone.\"}, {\"name\": \"Angina\", \"score\": 0.444, \"total_symptoms\": 36, \"matching_symptoms\": [\"Chest tightness after exertion takes ten to fifteen minutes of rest to ease up\", \"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I have a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankle swelling is more noticeable now and present by mid-afternoon\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"My shortness of breath is triggered by less and less activity over the past few months\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.1944, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [], \"evidence_summary\": \"Baseline clinical fit (0.50). The description of chest tightness/pressure with exertion that resolves with 10-15 minutes of rest is classic for stable angina. However, angina does not typically explain orthopnea, significant peripheral edema, or a morning cough, making it an incomplete diagnosis for the full presentation.\"}, {\"name\": \"Heart Attack\", \"score\": 0.443, \"total_symptoms\": 83, \"matching_symptoms\": [\"Chest tightness after exertion takes ten to fifteen minutes of rest to ease up\", \"I feel a sort of pressure in my chest and get short of breath when lying flat\", \"I feel run down\", \"I get short of breath from normal activities like walking around the house or climbing stairs\", \"I get tired\", \"I have a cough that's worse in the morning\", \"I have a history of high blood pressure, diagnosed about eight years ago, but have been inconsistent with medication and monitoring over the last couple of years\", \"I has a history of smoking about a pack a day for nearly 25 years, quitting about ten years ago\", \"I need to sleep propped up on at least three pillows to breathe easily\", \"I sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it\", \"My ankle swelling is more noticeable now and present by mid-afternoon\", \"My ankles and feet swell up by the end of the day\", \"My cough brings up some phlegm, which is usually clear or a little whitish\", \"My heart feels like it's fluttering or skipping beats sometimes when I'm just sitting still\", \"My shortness of breath is triggered by less and less activity over the past few months\", \"Shortness of breath is worse with activity\", \"The shortness of breath and chest pressure are consistently and specifically worse when lying flat compared to sitting up\", \"When I feel my heart flutter, my pulse feels like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one\"], \"idf_coverage\": 0.1687, \"symptom_coverage\": 1.0, \"db_b_present\": false, \"denied_symptoms\": [\"I experience wheezing (a whistling sound when I breathe out)\", \"I have a history of consuming a significant amount of alcohol regularly over many years\", \"I have a history of problems with my heart valves\", \"I have any other close relative who had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a cardiomyopathy at a young age\", \"I have ever been diagnosed with thyroid problems\", \"I have ever been told I have a heart murmur\", \"I have ever had an electrocardiogram (ECG) or any kind of heart tracing test done before\", \"I have ever had treatments like chemotherapy or radiation therapy to my chest area\", \"I have experienced any unusual bleeding recently, such as blood in stool, frequent nosebleeds, or bleeding gums\", \"I have had a past heart attack\", \"I have had a significant viral illness that I was told might have affected my heart\", \"I have had any heart infections\", \"I have had recent blood tests that showed I was low in iron, vitamin B12, or folic acid\", \"I have had significant long-term exposure to dust, chemicals, or heavy air pollution at work\", \"I have significant issues with my stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like my digestion just stops\", \"I wake up suddenly in the middle of the night feeling like I can't catch my breath\", \"My shortness of breath is triggered by cold air, strong smells, or allergens\", \"My skin or the inside of my mouth looks more pale than usual\"], \"differentiating_symptoms\": [], \"evidence_summary\": \"Baseline clinical fit (0.50). A past, undiagnosed myocardial infarction is a common cause\"}]}. Got: 2 validation errors for AnalysisResult\ninquiries\n  Field required [type=missing, input_value={'scored_diseases': [{'na...on is a common cause'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nreasoning\n  Field required [type=missing, input_value={'scored_diseases': [{'na...on is a common cause'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE ",
+      "doctor_thinking": "The patient's latest message provides crucial information about the progression and severity of their symptoms. They describe a \"slow but steady decline\" over months, with worsening orthostatic edema (now present by mid-afternoon) and markedly reduced exercise tolerance (now short of breath walking from room to room). The chest tightness after exertion has a prolonged recovery time of 10-15 minutes with rest. This pattern of progressive, exertional symptoms with prolonged recovery, worsening orthopnea, and worsening peripheral edema strongly points toward cardiac decompensation, specifically heart failure, likely in the context of longstanding, uncontrolled hypertension. The palpitations described earlier (pause followed by a stronger thump) sound like premature beats, which are common in heart failure. The chronic morning cough with clear/white sputum and significant smoking history keeps COPD/Chronic Bronchitis in the differential, but the orthopnea, prolonged recovery from exertion, and progressive edema are more classic for cardiac issues. The denied wheezing and lack of clear triggers like cold air also lean away from pure reactive airway disease.\n\nThe diagnostic uncertainty is high (1.00), and the response mode is inquiry. The conformal filter didn't return specific candidate diseases, so I'm working from broader patterns. The prioritized question from the system is broad: \"Could you describe your symptoms in more detail?\" However, given the strong cardiac picture emerging, I should ask a more targeted question to further clarify the cardiac vs. pulmonary nature of the dyspnea and to assess for other signs of heart failure. The patient has already described many symptoms in detail. A better question might be to ask about paroxysmal nocturnal dyspnea (PND) more specifically, though they denied waking up gasping, or to ask about other signs of fluid overload.\n\nLooking at the confirmed symptoms, I should not re-ask about orthopnea, edema progression, or exertional dyspnea recovery time, as they've just confirmed those. I need to ask a new, clarifying question that helps differentiate between potential cardiac and pulmonary causes or assess severity. Given the tone guidance (exploratory, humble, open-ended), I'll acknowledge their fear and the progression, then ask a targeted question about whether the shortness of breath is ever accompanied by a feeling of suffocation or air hunger at rest, which can occur in advanced heart failure, or to clarify the nature of the chest tightness (e.g., radiating pain?).\n\nThe system's provided question is very broad. Since I have a lot of detail already, I'll adapt it to be more specific while remaining open-ended. I'll ask about the quality of the chest tightness/pressure to see if it has any characteristics of angina (e.g., radiation, quality) and to see if they have any other symptoms like lightheadedness during these episodes, which could point to arrhythmia or low cardiac output.\n\nTone: Empathetic, validating their fear, exploratory.",
+      "turn_duration_seconds": 217.57,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 13,
+      "db_b_ground_truth_count": 0
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 0,
+      "db_b_diseases": [],
+      "ground_truth_in_set": false,
+      "empty_set": true
+    },
+    {
+      "turn": 2,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 0,
+      "db_b_diseases": [],
+      "ground_truth_in_set": false,
+      "empty_set": true
+    },
+    {
+      "turn": 3,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 0,
+      "db_b_diseases": [],
+      "ground_truth_in_set": false,
+      "empty_set": true
+    },
+    {
+      "turn": 4,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 0,
+      "db_b_diseases": [],
+      "ground_truth_in_set": false,
+      "empty_set": true
+    },
+    {
+      "turn": 5,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 0,
+      "db_b_diseases": [],
+      "ground_truth_in_set": false,
+      "empty_set": true
+    }
+  ],
+  "cumulative_doctor_input_tokens": 14825,
+  "cumulative_doctor_output_tokens": 3772,
+  "cumulative_doctor_total_tokens": 18597,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. I’ve been feeling really run down lately. I get so tired and short of breath now just from doing normal things, like walking around the house or climbing a few stairs. My ankles and feet have also been swelling up quite a bit by the end of the day."
+    },
+    {
+      "role": "Doctor",
+      "content": "Hello. Thank you for telling me all that. It sounds very frustrating and concerning to feel so tired and short of breath from everyday tasks, and to have that swelling at the end of the day. I appreciate you coming in.\n\nWhat you're describing can be related to a few different areas of health, so to help me understand what might be going on, I need to ask you some more specific questions. Is that okay?\n\nFirst, regarding your shortness of breath: do you ever wake up suddenly in the middle of the night feeling like you can't catch your breath? Or do you find you need to sleep propped up on two or more pillows to breathe comfortably?\n\nShifting to your heart rhythm, have you ever noticed episodes where your heart feels like it's racing, fluttering, or beating irregularly for no apparent reason? Also, has anyone in your immediate family—parents, siblings, or children—had a diagnosis of a heart muscle problem (cardiomyopathy) or experienced sudden, unexpected cardiac death?\n\nOn a different note, have you had any significant issues with your stomach or intestines lately, like persistent abdominal pain, bloating, severe constipation, or episodes where it feels like your digestion just stops?\n\nAnd finally, regarding your breathing again: do you have a chronic cough, especially one that brings up phlegm? Is the shortness of breath you feel more constant, or does it primarily come on with activity like you described?\n\nAlso, have you noticed if your skin or the inside of your mouth looks more pale than usual, or have you had any recent blood tests that showed you were low in iron, vitamin B12, or folic acid?\n\nI know that's a lot of questions at once, but each one helps me piece together a clearer picture. Please take your time."
+    },
+    {
+      "role": "Patient",
+      "content": "Yes, that's okay, doctor. I understand you need to ask these questions.\n\nTo answer them: No, I haven't woken up gasping for air in the night, but I *do* find I need to sleep propped up on at least three pillows now to feel like I can breathe easily. If I try to lie flat, I start to feel a sort of pressure in my chest and get short of breath.\n\nAbout my heart rhythm... yes, actually. Especially lately, I've noticed it feels like it's fluttering or skipping beats sometimes when I'm just sitting still. It doesn't last long, but it's a strange, unsettling feeling.\n\nAs for family history, my father passed away from a heart attack in his late sixties, but I don't know of any specific heart muscle problems or sudden deaths in the family.\n\nMy stomach and digestion have been mostly okay, no real pain or issues there.\n\nI do have a cough that's been hanging around. It's worse in the morning and it's a bit wet—I do bring up some phlegm, which is usually clear or a little whitish. The shortness of breath is definitely worse with activity, like I said. When I'm resting, I can manage, but the moment I get up to do something, it hits me.\n\nI haven't noticed my skin looking particularly pale, and I haven't had any recent blood tests done for things like iron or vitamins."
+    },
+    {
+      "role": "Doctor",
+      "content": "Thank you for such thorough and clear answers. That helps me a great deal. I can imagine that feeling your heart flutter when you're just sitting still is particularly unsettling, and needing three pillows to sleep is a significant change. You're doing a great job helping me understand what's happening.\n\nTo build on what you've told me, I need to ask a few more specific questions. They might seem detailed, but each one helps me distinguish between different possible causes for your symptoms.\n\nFirst, regarding your heart: have you ever been told you have a heart murmur, or do you have any history of problems with your heart valves, a past heart attack, or any heart infections?\n\nSecond, you mentioned your father's heart attack. To understand your family history more completely, has any other close relative—like a sibling, parent, or child—ever had sudden, unexplained cardiac death, unexplained fainting spells, or been diagnosed with a heart muscle problem (cardiomyopathy) at a young age, say under 50?\n\nThird, to help understand your lungs and that cough, what is your history with smoking? If you have smoked, could you describe it in terms of how many packs a day and for how many years? Also, have you had significant long-term exposure to dust, chemicals, or heavy air pollution at work or home?\n\nFourth, about the heart fluttering: when you feel it, if you check your pulse at your wrist, does it feel consistently irregular—like no pattern at all—or more like occasional extra beats? And have you ever had a heart tracing test done, called an electrocardiogram or ECG?\n\nAnd finally, have you ever had treatments like chemotherapy or radiation therapy to your chest area, or a history of consuming a significant amount of alcohol regularly over many years?\n\nI know that's another list, but your answers will bring us much closer to figuring this out."
+    },
+    {
+      "role": "Patient",
+      "content": "Of course, doctor. Let me take these one at a time.\n\nFirst, about my heart history: No, I've never been told I have a heart murmur. I haven't had a heart attack that I know of, and I don't recall any doctor ever mentioning problems with my valves or any heart infections.\n\nRegarding my family history, besides my father's heart attack, no. I don't have any siblings, and my mother is still living. I'm not aware of any sudden deaths, fainting spells, or cardiomyopathy in my close family, especially not in anyone young.\n\nNow, about smoking... yes, I have a history with it. I smoked about a pack a day for nearly 25 years. I finally quit about ten years ago. As for work exposure, I worked in an office my whole career, so no significant dust or chemicals there. I've lived in the city, so there's general pollution, but nothing out of the ordinary.\n\nWhen I feel that fluttering, I have tried to check my pulse. It doesn't feel completely chaotic, but it does feel like there's an occasional hard thump or a pause, like a skipped beat, followed by a stronger one. It's those little jumps that make me feel unsettled. And no, I've never had an ECG or any kind of heart tracing test done before.\n\nFinally, no to chemotherapy or radiation. And while I did enjoy a drink socially when I was younger, I've never been a heavy or regular drinker. Maybe a glass of wine with dinner on weekends, but that's been it for many years now."
+    },
+    {
+      "role": "Doctor",
+      "content": "Thank you for taking the time to answer all of those questions so thoughtfully. You've given me a very clear picture, and I especially appreciate the detail about what you feel in your pulse—that description of a pause followed by a stronger thump is very helpful.\n\nBased on everything you've shared, a couple of possibilities are coming into focus, but I need to ask a few more specific questions to help distinguish between them. This is a normal part of the process.\n\nFirst, regarding your shortness of breath: you've mentioned it's worse when you lie flat, which is very important. To understand this better, is that feeling of pressure and shortness of breath *consistently* and *specifically* worse when lying flat compared to sitting up? Or do you also notice it getting worse with things like cold air, strong smells, or allergens?\n\nRelated to that, with your morning cough, do you ever experience wheezing—a whistling sound when you breathe out—or a distinct feeling of tightness in your chest?\n\nNext, about your overall health history: have you ever been diagnosed with high blood pressure, thyroid problems, or a significant viral illness that you were told might have affected your heart?\n\nAnd finally, even though you haven't noticed any paleness, it's helpful to check: have you experienced any unusual bleeding recently? For example, blood in your stool (which can sometimes look black and tarry), frequent nosebleeds, or bleeding gums when you brush your teeth?\n\nI know these questions might seem to cover different areas, but they all help me rule possibilities in or out and get to the most accurate understanding of what's happening."
+    },
+    {
+      "role": "Patient",
+      "content": "Yes, doctor, the shortness of breath and that pressure feeling are definitely and consistently worse when I lie flat. Sitting up propped on pillows makes a real, noticeable difference. I haven't really paid attention to cold air or smells making it worse—it seems more tied to my position and to activity.\n\nI don't think I wheeze. The cough is more of a wet, productive one in the mornings. I don't get a whistling sound, but I do sometimes feel a general tightness in my chest along with the shortness of breath, especially when I've overdone it.\n\nAs for my health history: yes, I was diagnosed with high blood pressure about eight years ago. My previous doctor put me on medication for it, but I'll admit I haven't been as consistent with it or with getting it checked as I should have been over the last couple of years. No thyroid problems that I know of, and no major viral illnesses that affected my heart.\n\nAnd no, I haven't had any unusual bleeding that I've noticed. No nosebleeds, my gums are fine, and my stools look normal."
+    },
+    {
+      "role": "Doctor",
+      "content": "Thank you for that, it's very helpful. I especially appreciate you being honest about the blood pressure management—it's a very common challenge, and it tells me a lot. The fact that lying flat makes your symptoms so much worse is a very important piece of the puzzle.\n\nTo make sure I'm understanding the full picture, could you describe a bit more about how these symptoms have been progressing? For example, over the past few weeks or months, have you noticed the swelling in your ankles getting worse, or that you're becoming short of breath with less and less activity than before? Also, when you feel that chest tightness after you've \"overdone it,\" how long does it typically take to settle down once you rest?"
+    },
+    {
+      "role": "Patient",
+      "content": "Yes, things have definitely been getting worse, doctor. Over the past few months, it's been a slow but steady decline. The swelling in my ankles is more noticeable now—it used to just be in the evenings, but now it's there by mid-afternoon and my shoes feel tight. And the shortness of breath... absolutely, it takes less and less to bring it on. A few months ago, I could walk to the mailbox and back without much trouble. Now, just getting up to walk from the living room to the kitchen can leave me feeling winded and needing to pause.\n\nWhen I do push myself and get that chest tightness, it doesn't go away quickly. If I sit down and rest, it might take a good ten or fifteen minutes for the pressure to ease up and for my breathing to feel halfway normal again. It's a very slow recovery, and it's starting to make me afraid to do much of anything."
+    },
+    {
+      "role": "Doctor",
+      "content": "Thank you for sharing that. It's very understandable that this progression is making you afraid to do things—feeling winded from simple movements and having such a slow recovery is incredibly limiting and worrying. You've described the changes very clearly, and it confirms that these symptoms are becoming more significant over time.\n\nTo help me understand the exact nature of what you're feeling, could you describe the chest tightness or pressure in a bit more detail? For example, does it ever spread or radiate to other areas, like your neck, jaw, shoulders, or arms? And during these episodes, do you ever feel lightheaded, dizzy, or unusually sweaty?"
+    },
+    {
+      "role": "Patient",
+      "content": "The tightness itself doesn't really spread. It's more of a heavy, squeezing feeling right in the center of my chest, like a weight is sitting on my breastbone. It doesn't go to my arms or jaw. But I do feel it sort of... connect to the shortness of breath, if that makes sense. Like the pressure makes it hard to take a full breath in.\n\nAnd yes, sometimes when it's really bad, I do feel lightheaded or a bit dizzy. Not like the room is spinning, but more unsteady, like I need to hold onto something. I haven't noticed getting unusually sweaty, though—just the normal being out of breath."
+    }
+  ],
+  "metadata": {}
+}

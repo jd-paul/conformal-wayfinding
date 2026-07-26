@@ -1,0 +1,109 @@
+{
+  "session_id": "20260420_001431_Dry_Eye_accurate_mrd_rag_cp_ophthalmology_alpha0.05",
+  "timestamp": "2026-04-20T00:14:31.091077",
+  "disease": "Dry Eye",
+  "domain": "ophthalmology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.05,
+  "analyzer_variant": null,
+  "final_mode": "inquiry",
+  "total_turns": 1,
+  "converged": false,
+  "top1_correct": true,
+  "top5_correct": true,
+  "mrr": 1.0,
+  "final_rank_of_truth": 1,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Dry Eye",
+          "score": 1.173072039400192
+        },
+        {
+          "name": "Acute Zonal Occult Outer Retinopathy",
+          "score": 0.830548427506197
+        },
+        {
+          "name": "Migraine",
+          "score": 0.8056551767157937
+        },
+        {
+          "name": "Cataract",
+          "score": 0.8011435712336759
+        },
+        {
+          "name": "Chronic Fatigue Syndrome (Cfs)",
+          "score": 0.7974290661755892
+        }
+      ],
+      "uncertainty": 0.38780400509401264,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 1,
+      "db_b_diseases": [
+        "Dry Eye"
+      ],
+      "db_a_count": 165,
+      "confirmed_symptoms": [
+        "I have a constant sandy or gritty feeling in both eyes",
+        "I have a feeling like there's something stuck in my eyes",
+        "I have episodes of blurred vision",
+        "My eyes often sting and burn",
+        "My symptoms are making daily activities difficult",
+        "My symptoms are worse first thing in the morning",
+        "My symptoms are worse when reading or working on the computer",
+        "My symptoms have been present for the past few weeks"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1560,
+      "doctor_tokens_output": 542,
+      "doctor_tokens_total": 2102,
+      "inquiries": [
+        "To help confirm Dry Eye, have you noticed your eyes becoming more watery or producing a stringy mucus discharge?",
+        "To help confirm Dry Eye, do your symptoms significantly improve with the use of artificial tears or lubricating eye drops?",
+        "To help rule out Acute Zonal Occult Outer Retinopathy, have you noticed any specific areas of your vision that appear dark, missing, or distorted, like a blind spot or curtain?",
+        "To help rule out Migraine, have you experienced any headaches, especially ones that are throbbing and associated with nausea, light sensitivity, or visual phenomena like zigzag lines or shimmering lights?",
+        "To help rule out Cataract, have you noticed increased difficulty with night vision, glare from lights (like halos around car headlights), or a gradual yellowing/browning of your vision?"
+      ],
+      "analysis_reasoning": "The analysis identified one high-confidence candidate from DB-B: Dry Eye (score 1.173). This is strongly supported by the classic symptom profile of bilateral gritty sensation, foreign body feeling, burning, blurred vision worse with near tasks, and morning exacerbation. The other top-scoring diseases (AZOOR, Migraine, Cataract, CFS) are from DB-A and have high semantic similarity scores, but this is likely due to the model matching general terms like 'blurred vision' and 'discomfort' rather than specific pathognomonic features. These diseases lack the distinctive ocular surface symptoms that are hallmark for Dry Eye. Therefore, inquiries are prioritized to: 1) Confirm Dry Eye by asking about corroborating signs (watery eyes, response to drops). 2) Rule out the key DB-A differentials by asking for their most distinctive, absent features (retinal scotomas for AZOOR, headache/aura for Migraine, night vision changes for Cataract).",
+      "doctor_thinking": "The patient's latest message is a detailed description of their symptoms, which aligns perfectly with the confirmed symptoms in the profile. The clinical summary is essentially a paraphrase of what the patient just told me. My task is to gather more information through targeted clarifying questions.\n\nThe diagnostic context shows Dry Eye as the top candidate and the only one that passed the strict conformal filter (DB-B). This gives me high confidence that Dry Eye is a strong possibility. However, there is still some diagnostic uncertainty (0.39), so I need to ask questions to both confirm Dry Eye and help rule out the other less likely but still considered conditions (Acute Zonal Occult Outer Retinopathy, Migraine, Cataract, Chronic Fatigue Syndrome).\n\nThe instructions are clear: I must ask ALL of the provided prioritized questions. They are targeted at different diseases. I should ask them in a conversational, empathetic way, acknowledging the patient's distress first.\n\nTone should be purposeful and measured, as we are narrowing down possibilities. I can say \"one possibility is...\" or \"this could suggest...\". I'll start by validating their experience, then explain I need to ask a few more specific questions to understand the cause better.\n\nI will not re-ask about confirmed symptoms. I'll turn the analytical questions into a natural conversation.",
+      "turn_duration_seconds": 58.28,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 7,
+      "db_b_ground_truth_count": 1
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 1,
+      "db_b_diseases": [
+        "Dry Eye"
+      ],
+      "ground_truth_in_set": true,
+      "empty_set": false
+    }
+  ],
+  "cumulative_doctor_input_tokens": 1560,
+  "cumulative_doctor_output_tokens": 542,
+  "cumulative_doctor_total_tokens": 2102,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. I’ve been having a lot of trouble with my eyes lately. For the past few weeks, I’ve had this constant sandy or gritty feeling in both eyes, like there’s something stuck in them. It’s really uncomfortable. I also get these episodes of blurred vision, especially when I’m trying to read or work on the computer, and my eyes often sting and burn, particularly first thing in the morning. It’s starting to make my daily activities quite difficult."
+    },
+    {
+      "role": "Doctor",
+      "content": "Hello. Thank you for that very clear description. I can hear how uncomfortable and disruptive these symptoms have been for you over the past few weeks, especially with the gritty feeling, burning, and the trouble with reading and computer work. You've described the pattern very well.\n\nTo figure out what's going on, I need to ask a few more specific questions. The gritty sensation and discomfort you're feeling could point toward a few different things, but one very common possibility is a condition called dry eye disease. To see if that fits, I'd like to know: have you noticed your eyes becoming more watery than usual, or producing a stringy mucus discharge? Also, have you tried using any artificial tears or lubricating eye drops, and if so, did they provide significant relief?\n\nI also need to ask about a few other symptoms to be thorough. Have you noticed any specific areas of your vision that appear dark, missing, or distorted—like a blind spot or a curtain? Separately, have you experienced any headaches along with this, especially throbbing ones that might come with nausea, sensitivity to light, or seeing visual phenomena like zigzag lines or shimmering lights? Finally, have you had increased difficulty with night vision, noticed more glare from lights like halos around car headlights, or felt like your vision has a gradual yellow or brown tint?",
+      "thinking": "The patient's latest message is a detailed description of their symptoms, which aligns perfectly with the confirmed symptoms in the profile. The clinical summary is essentially a paraphrase of what the patient just told me. My task is to gather more information through targeted clarifying questions.\n\nThe diagnostic context shows Dry Eye as the top candidate and the only one that passed the strict conformal filter (DB-B). This gives me high confidence that Dry Eye is a strong possibility. However, there is still some diagnostic uncertainty (0.39), so I need to ask questions to both confirm Dry Eye and help rule out the other less likely but still considered conditions (Acute Zonal Occult Outer Retinopathy, Migraine, Cataract, Chronic Fatigue Syndrome).\n\nThe instructions are clear: I must ask ALL of the provided prioritized questions. They are targeted at different diseases. I should ask them in a conversational, empathetic way, acknowledging the patient's distress first.\n\nTone should be purposeful and measured, as we are narrowing down possibilities. I can say \"one possibility is...\" or \"this could suggest...\". I'll start by validating their experience, then explain I need to ask a few more specific questions to understand the cause better.\n\nI will not re-ask about confirmed symptoms. I'll turn the analytical questions into a natural conversation."
+    }
+  ],
+  "metadata": {}
+}

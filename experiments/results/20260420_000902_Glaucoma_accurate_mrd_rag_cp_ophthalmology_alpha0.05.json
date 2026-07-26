@@ -1,0 +1,106 @@
+{
+  "session_id": "20260420_000902_Glaucoma_accurate_mrd_rag_cp_ophthalmology_alpha0.05",
+  "timestamp": "2026-04-20T00:09:02.793157",
+  "disease": "Glaucoma",
+  "domain": "ophthalmology",
+  "persona": "accurate",
+  "system_variant": "mrd_rag_cp",
+  "alpha": 0.05,
+  "analyzer_variant": null,
+  "final_mode": "inquiry",
+  "total_turns": 1,
+  "converged": false,
+  "top1_correct": false,
+  "top5_correct": true,
+  "mrr": 0.25,
+  "final_rank_of_truth": 4,
+  "turn_snapshots": [
+    {
+      "turn": 1,
+      "top_diseases": [
+        {
+          "name": "Stargardt Disease",
+          "score": 1.0776830111008893
+        },
+        {
+          "name": "Acute Zonal Occult Outer Retinopathy",
+          "score": 0.824182311840906
+        },
+        {
+          "name": "Anterior Polar Cataract 2",
+          "score": 0.8144798862458774
+        },
+        {
+          "name": "Glaucoma",
+          "score": 0.7975092464383392
+        },
+        {
+          "name": "Low Vision",
+          "score": 0.7966549739808256
+        }
+      ],
+      "uncertainty": 0.40767036890526986,
+      "candidate_disease_count": 10,
+      "mode": "inquiry",
+      "db_b_count": 2,
+      "db_b_diseases": [
+        "Prevent Diabetes Problems: Keep Your Eyes Healthy",
+        "Stargardt Disease"
+      ],
+      "db_a_count": 105,
+      "confirmed_symptoms": [
+        "Blurred vision makes driving difficult",
+        "Blurred vision makes reading difficult",
+        "Gradual loss of peripheral vision over the last year",
+        "Overall vision has become quite blurred",
+        "Sometimes bumps into doorways",
+        "Things off to the side are fading away"
+      ],
+      "denied_symptoms": [],
+      "doctor_tokens_input": 1377,
+      "doctor_tokens_output": 528,
+      "doctor_tokens_total": 1905,
+      "inquiries": [
+        "To help rule in or rule out Stargardt Disease, have you noticed that your vision is particularly worse in bright light or sunlight, or do you have difficulty adapting when moving from a dark to a bright environment?",
+        "To help rule in or rule out Stargardt Disease, do you have a family history of similar vision problems starting in childhood or young adulthood?"
+      ],
+      "analysis_reasoning": "The patient presents with a classic pattern of progressive visual field constriction and blurring affecting daily activities. Stargardt Disease is the only DB-B (high-confidence conformal-filtered) candidate, suggesting it should be prioritized for targeted questioning. The differential diagnosis includes several retinal conditions (Acute Zonal Occult Outer Retinopathy, Retinitis Pigmentosa), lens pathologies (Cataract, Anterior Polar Cataract 2), and optic nerve disease (Glaucoma), all of which share the symptom pattern of progressive peripheral vision loss and blurring. The questions for Stargardt Disease target its hallmark features: photophobia/worsening in bright light (due to lipofuscin accumulation in the retina) and autosomal recessive inheritance pattern with typical onset in the first two decades of life.",
+      "doctor_thinking": "The patient, Marcus, has presented with a clear and concerning history of progressive visual loss over a year. The symptoms are classic for a condition affecting the peripheral visual field and central acuity: gradual loss of peripheral vision (\"things off to the side are fading away\"), functional impairment (bumping into doorways, difficulty reading and driving), and overall blurring.\n\nThe diagnostic context shows high uncertainty (0.41), meaning we are still in the information-gathering phase. Several conditions are on the differential, including Stargardt Disease, various retinopathies, cataracts, and glaucoma. However, the conformal prediction status is crucial: it indicates that with 95% confidence, the true condition is among the retrieved documents, and the top DB-B candidate is Stargardt Disease. This is a high-confidence retrieval based on a strict filter.\n\nMy task is to ask the two prioritized questions to help rule in or rule out Stargardt Disease. These questions target key features of Stargardt's: photophobia (worse vision in bright light) and family history (as it's often inherited and presents in youth).\n\nTone should be purposeful and measured, acknowledging his worry while moving the diagnostic process forward. I need to validate his concerns first, then explain we're narrowing down possibilities, and ask the specific questions in a natural, conversational way.\n\nI will not re-ask about symptoms he's already confirmed (peripheral loss, blurring, functional impact). I will incorporate the questions seamlessly.\n\nPatient's latest message is his initial presentation, so I'll start by acknowledging it.",
+      "turn_duration_seconds": 76.6,
+      "contradictions_resolved": 0,
+      "db_a_ground_truth_count": 7,
+      "db_b_ground_truth_count": 0
+    }
+  ],
+  "conformal_snapshots": [
+    {
+      "turn": 1,
+      "alpha": 0.05,
+      "nominal_coverage": 97.95,
+      "q_hat": 0.9795,
+      "db_b_raw_count": 10,
+      "db_b_filtered_count": 3,
+      "db_b_diseases": [
+        "Prevent Diabetes Problems: Keep Your Eyes Healthy",
+        "Stargardt Disease"
+      ],
+      "ground_truth_in_set": false,
+      "empty_set": false
+    }
+  ],
+  "cumulative_doctor_input_tokens": 1377,
+  "cumulative_doctor_output_tokens": 528,
+  "cumulative_doctor_total_tokens": 1905,
+  "dialogue_history": [
+    {
+      "role": "Patient",
+      "content": "Hello, doctor. My name is Marcus. I’ve been getting more and more worried about my eyesight. Over the last year or so, I’ve noticed a gradual loss of my peripheral vision—things off to the side are just fading away. It’s gotten to the point where I sometimes bump into doorways. Also, my vision overall has become quite blurred, which makes reading and driving difficult."
+    },
+    {
+      "role": "Doctor",
+      "content": "Hello Marcus. Thank you for sharing that with me. It sounds like this has been a very worrying and frustrating year for you, noticing these changes in your vision and how they're affecting your daily life like reading and driving. I appreciate you describing it so clearly.\n\nWhat you're describing—the gradual fading of your side vision and the overall blurring—is very important. Based on what you've told me so far, we need to start narrowing down the possible causes. One condition that can present in this way is called Stargardt Disease, which is a genetic condition affecting the retina.\n\nTo help us figure out if this is a likely possibility, I have two specific questions for you.\n\nFirst, have you noticed that your vision is particularly worse in bright light or sunlight, or that you have a lot of difficulty adapting when you move from a dark room out into bright light?\n\nSecond, do you have any family history of similar vision problems, especially ones that started in childhood or when someone was a young adult?",
+      "thinking": "The patient, Marcus, has presented with a clear and concerning history of progressive visual loss over a year. The symptoms are classic for a condition affecting the peripheral visual field and central acuity: gradual loss of peripheral vision (\"things off to the side are fading away\"), functional impairment (bumping into doorways, difficulty reading and driving), and overall blurring.\n\nThe diagnostic context shows high uncertainty (0.41), meaning we are still in the information-gathering phase. Several conditions are on the differential, including Stargardt Disease, various retinopathies, cataracts, and glaucoma. However, the conformal prediction status is crucial: it indicates that with 95% confidence, the true condition is among the retrieved documents, and the top DB-B candidate is Stargardt Disease. This is a high-confidence retrieval based on a strict filter.\n\nMy task is to ask the two prioritized questions to help rule in or rule out Stargardt Disease. These questions target key features of Stargardt's: photophobia (worse vision in bright light) and family history (as it's often inherited and presents in youth).\n\nTone should be purposeful and measured, acknowledging his worry while moving the diagnostic process forward. I need to validate his concerns first, then explain we're narrowing down possibilities, and ask the specific questions in a natural, conversational way.\n\nI will not re-ask about symptoms he's already confirmed (peripheral loss, blurring, functional impact). I will incorporate the questions seamlessly.\n\nPatient's latest message is his initial presentation, so I'll start by acknowledging it."
+    }
+  ],
+  "metadata": {}
+}
