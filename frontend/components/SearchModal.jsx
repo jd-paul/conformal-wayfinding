@@ -92,20 +92,20 @@ export default function SearchModal({
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            className="fixed left-1/2 top-[20%] z-50 w-full max-w-2xl -translate-x-1/2 rounded-2xl border border-stone-800 bg-stone-900 shadow-2xl"
+            className="fixed left-1/2 top-[20%] z-50 w-full max-w-2xl -translate-x-1/2 rounded-2xl border border-border bg-card shadow-2xl"
           >
             {/* Search Header */}
-            <div className="flex items-center gap-3 border-b border-stone-800 p-4">
-              <SearchIcon className="h-5 w-5 text-stone-400" />
+            <div className="flex items-center gap-3 border-b border-border p-4">
+              <SearchIcon className="h-5 w-5 text-muted-foreground" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search chats..."
-                className="flex-1 bg-transparent text-lg outline-none placeholder:text-stone-400"
+                className="flex-1 bg-transparent text-lg outline-none placeholder:text-muted-foreground"
                 autoFocus
               />
-              <button onClick={handleClose} className="rounded-lg p-1.5 hover:bg-stone-800">
+              <button onClick={handleClose} className="rounded-lg p-1.5 hover:bg-secondary">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -113,12 +113,12 @@ export default function SearchModal({
             {/* Search Results */}
             <div className="max-h-[60vh] overflow-y-auto">
               {/* New Chat Option */}
-              <div className="border-b border-stone-800 p-2">
+              <div className="border-b border-border p-2">
                 <button
                   onClick={handleNewChat}
-                  className="flex w-full items-center gap-3 rounded-lg p-3 text-left hover:bg-stone-800"
+                  className="flex w-full items-center gap-3 rounded-lg p-3 text-left hover:bg-secondary"
                 >
-                  <Plus className="h-5 w-5 text-stone-500" />
+                  <Plus className="h-5 w-5 text-muted-foreground" />
                   <span className="font-medium">New chat</span>
                 </button>
               </div>
@@ -128,19 +128,19 @@ export default function SearchModal({
                 if (convs.length === 0) return null
 
                 return (
-                  <div key={groupName} className="border-b border-stone-800 p-2 last:border-b-0">
-                    <div className="px-3 py-2 text-xs font-medium text-stone-400">{groupName}</div>
+                  <div key={groupName} className="border-b border-border p-2 last:border-b-0">
+                    <div className="px-3 py-2 text-xs font-medium text-muted-foreground">{groupName}</div>
                     <div className="space-y-1">
                       {convs.map((conv) => (
                         <button
                           key={conv.id}
                           onClick={() => handleSelectConversation(conv.id)}
-                          className="flex w-full items-center gap-3 rounded-lg p-3 text-left hover:bg-stone-800"
+                          className="flex w-full items-center gap-3 rounded-lg p-3 text-left hover:bg-secondary"
                         >
-                          <Clock className="h-4 w-4 text-stone-400 shrink-0" />
+                          <Clock className="h-4 w-4 text-muted-foreground shrink-0" />
                           <div className="min-w-0 flex-1">
                             <div className="truncate font-medium">{conv.title}</div>
-                            <div className="truncate text-sm text-stone-400">{conv.preview}</div>
+                            <div className="truncate text-sm text-muted-foreground">{conv.preview}</div>
                           </div>
                         </button>
                       ))}
@@ -152,9 +152,9 @@ export default function SearchModal({
               {/* Empty State */}
               {filteredConversations.length === 0 && query.trim() && (
                 <div className="p-8 text-center">
-                  <SearchIcon className="mx-auto h-12 w-12 text-stone-600" />
-                  <div className="mt-4 text-lg font-medium text-stone-100">No chats found</div>
-                  <div className="mt-2 text-sm text-stone-400">
+                  <SearchIcon className="mx-auto h-12 w-12 text-muted-foreground" />
+                  <div className="mt-4 text-lg font-medium text-foreground">No chats found</div>
+                  <div className="mt-2 text-sm text-muted-foreground">
                     Try searching with different keywords
                   </div>
                 </div>
@@ -163,8 +163,8 @@ export default function SearchModal({
               {/* Default State - Show all conversations when no query */}
               {!query.trim() && conversations.length === 0 && (
                 <div className="p-8 text-center">
-                  <div className="text-lg font-medium text-stone-100">No conversations yet</div>
-                  <div className="mt-2 text-sm text-stone-400">Start a new chat to begin</div>
+                  <div className="text-lg font-medium text-foreground">No conversations yet</div>
+                  <div className="mt-2 text-sm text-muted-foreground">Start a new chat to begin</div>
                 </div>
               )}
             </div>

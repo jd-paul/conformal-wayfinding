@@ -258,17 +258,17 @@ export function GraphView({ graphData }: GraphViewProps) {
 
       if (node.type === "patient") {
         const r = 10;
-        const patientColor = isPatientSelected ? "#D97757" : "#ffffff";
+        const patientColor = isPatientSelected ? "#D97757" : "#3D74F6";
         const halo = ctx.createRadialGradient(x, y, r * 0.3, x, y, r * 3);
         halo.addColorStop(
           0,
-          isPatientSelected ? "rgba(217,119,87,0.9)" : "rgba(255,255,255,0.9)",
+          isPatientSelected ? "rgba(217,119,87,0.9)" : "rgba(61,116,246,0.9)",
         );
         halo.addColorStop(
           0.3,
           isPatientSelected
             ? "rgba(217,119,87,0.25)"
-            : "rgba(255,255,255,0.25)",
+            : "rgba(61,116,246,0.25)",
         );
         halo.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = halo;
@@ -362,7 +362,7 @@ export function GraphView({ graphData }: GraphViewProps) {
         ctx.fill();
 
         ctx.font = `600 ${9 * s}px Geist, sans-serif`;
-        ctx.fillStyle = "#e7e5e4";
+        ctx.fillStyle = "#383A42";
 
         // Keep labels visible near canvas edges
         const textWidth = ctx.measureText(node.name).width * s;
@@ -423,7 +423,7 @@ export function GraphView({ graphData }: GraphViewProps) {
         ctx.globalAlpha = 1;
 
         ctx.font = `${7 * s}px Geist, sans-serif`;
-        ctx.fillStyle = "#d6d3d1";
+        ctx.fillStyle = "#636674";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillText(node.name, x, y + size + 5 * s);
@@ -448,17 +448,17 @@ export function GraphView({ graphData }: GraphViewProps) {
 
       if (node.type === "patient") {
         const r = 10;
-        const patientColor = isPatientSelected ? "#D97757" : "#ffffff";
+        const patientColor = isPatientSelected ? "#D97757" : "#3D74F6";
         const halo = ctx.createRadialGradient(x, y, r * 0.3, x, y, r * 3);
         halo.addColorStop(
           0,
-          isPatientSelected ? "rgba(217,119,87,0.9)" : "rgba(255,255,255,0.9)",
+          isPatientSelected ? "rgba(217,119,87,0.9)" : "rgba(61,116,246,0.9)",
         );
         halo.addColorStop(
           0.3,
           isPatientSelected
             ? "rgba(217,119,87,0.25)"
-            : "rgba(255,255,255,0.25)",
+            : "rgba(61,116,246,0.25)",
         );
         halo.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = halo;
@@ -484,7 +484,7 @@ export function GraphView({ graphData }: GraphViewProps) {
         const baseR = 16 - (rank - 1) * 2; // 16, 14, 12, 10, 8
         const pulse = Math.sin(t * 2.5 + x * 0.05) * 0.12 + 1;
         const outerR = baseR * pulse * (isHovered ? 1.2 : 1);
-        const color = selectedId === node.id ? "#D97757" : (node.color || "#f5f5f4");
+        const color = selectedId === node.id ? "#D97757" : (node.color || "#636674");
 
         // DB-B present indicator — orange ring for conformal-validated diseases
         if (node.db_b_present && selectedId !== node.id) {
@@ -543,7 +543,7 @@ export function GraphView({ graphData }: GraphViewProps) {
         ctx.fill();
 
         ctx.font = `600 ${9 * s}px Geist, sans-serif`;
-        ctx.fillStyle = "#e7e5e4";
+        ctx.fillStyle = "#383A42";
 
         // Keep labels visible near canvas edges
         const textWidth = ctx.measureText(node.name).width * s;
@@ -608,7 +608,7 @@ export function GraphView({ graphData }: GraphViewProps) {
       const ex = e.x || 0;
       const ey = e.y || 0;
       const scale = 1 / globalScale;
-      const color = link.color || "#57534e";
+      const color = link.color || "#9DA0A8";
 
       const grad = ctx.createLinearGradient(sx, sy, ex, ey);
       grad.addColorStop(0, color + "aa");
@@ -644,7 +644,7 @@ export function GraphView({ graphData }: GraphViewProps) {
 
       if (e.type === "symptom" || s.type === "symptom") {
         // Thin subtle line for disease↔symptom links
-        ctx.strokeStyle = "#57534e55";
+        ctx.strokeStyle = "#9DA0A855";
         ctx.lineWidth = 0.5 * scale;
         ctx.lineCap = "round";
         ctx.globalAlpha = 0.35;
@@ -775,17 +775,17 @@ export function GraphView({ graphData }: GraphViewProps) {
     <div className="flex flex-col h-full">
       {/* End-state banner — always shows session-final mode */}
       {!IS_MOCK && graphData?.mode === "diagnosis" && (
-        <div className="shrink-0 mb-2 px-2 py-1 rounded bg-emerald-950/60 border border-emerald-800/40 flex items-center gap-1.5">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="text-[10px] text-emerald-300 font-medium">
+        <div className="shrink-0 mb-2 px-2 py-1 rounded bg-emerald-100/60 border border-emerald-200/40 flex items-center gap-1.5">
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-600" />
+          <span className="text-[10px] text-emerald-800 font-medium">
             Diagnosis Confirmed
           </span>
         </div>
       )}
       {!IS_MOCK && graphData?.mode === "referral" && (
-        <div className="shrink-0 mb-2 px-2 py-1 rounded bg-amber-950/60 border border-amber-800/40 flex items-center gap-1.5">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400" />
-          <span className="text-[10px] text-amber-300 font-medium">
+        <div className="shrink-0 mb-2 px-2 py-1 rounded bg-amber-100/60 border border-amber-200/40 flex items-center gap-1.5">
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-600" />
+          <span className="text-[10px] text-amber-800 font-medium">
             Referral Recommended
           </span>
         </div>
@@ -802,8 +802,8 @@ export function GraphView({ graphData }: GraphViewProps) {
                 className={cls(
                   "text-[11px] px-1 py-0.5 rounded transition-colors leading-none",
                   selectedTurnIndex === 0
-                    ? "text-stone-700 cursor-not-allowed"
-                    : "text-stone-500 hover:text-stone-200",
+                    ? "text-foreground cursor-not-allowed"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
                 aria-label="Previous turn"
                 title="Previous turn"
@@ -811,7 +811,7 @@ export function GraphView({ graphData }: GraphViewProps) {
                 ‹
               </button>
             )}
-            <span className="text-[10px] text-stone-500 uppercase tracking-wider">
+            <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
               {turnText || "Turn — of 6"}
             </span>
             {hasHistory && (
@@ -821,8 +821,8 @@ export function GraphView({ graphData }: GraphViewProps) {
                 className={cls(
                   "text-[11px] px-1 py-0.5 rounded transition-colors leading-none",
                   selectedTurnIndex === -1
-                    ? "text-stone-700 cursor-not-allowed"
-                    : "text-stone-500 hover:text-stone-200",
+                    ? "text-foreground cursor-not-allowed"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
                 aria-label="Next turn"
                 title="Next turn"
@@ -831,7 +831,7 @@ export function GraphView({ graphData }: GraphViewProps) {
               </button>
             )}
           </div>
-          <span className="text-[10px] text-stone-400 font-medium truncate whitespace-nowrap max-w-[60%]">
+          <span className="text-[10px] text-muted-foreground font-medium truncate whitespace-nowrap max-w-[60%]">
             {headerLabel}
           </span>
         </div>
@@ -844,7 +844,7 @@ export function GraphView({ graphData }: GraphViewProps) {
           className="absolute pointer-events-none"
           style={{
             backgroundImage:
-              "radial-gradient(circle, #57534e 1px, transparent 1px)",
+              "radial-gradient(circle, #9DA0A8 1px, transparent 1px)",
             backgroundSize: "24px 24px",
             backgroundPosition: "center center",
             width: "200vw",
@@ -858,7 +858,7 @@ export function GraphView({ graphData }: GraphViewProps) {
 
         <div
           ref={wrapRef}
-          className="relative z-10 w-full h-full rounded-lg border border-stone-800 overflow-hidden [&_canvas]:rounded-lg"
+          className="relative z-10 w-full h-full rounded-lg border border-border overflow-hidden [&_canvas]:rounded-lg"
         >
           {dims.w > 0 && (
             <ForceGraph2D
@@ -892,7 +892,7 @@ export function GraphView({ graphData }: GraphViewProps) {
               linkDirectionalParticleWidth={1.4}
               linkDirectionalParticleColor={
                 IS_MOCK
-                  ? (link: any) => link.color || "#78716c"
+                  ? (link: any) => link.color || "#BDBFC6"
                   : () => "#D97757"
               }
               onNodeClick={handleNodeClick}
@@ -937,20 +937,20 @@ export function GraphView({ graphData }: GraphViewProps) {
                 >
                   {(activeDisease as any).name}
                 </h3>
-                <span className="text-xs font-mono text-emerald-400 shrink-0">
+                <span className="text-xs font-mono text-emerald-600 shrink-0">
                   {Math.round((activeDisease as any).confidence * 100)}%
                 </span>
               </div>
 
-              <div className="text-[10px] text-stone-500 uppercase tracking-wider">
+              <div className="text-[10px] text-muted-foreground uppercase tracking-wider">
                 {(activeDisease as any).category}
               </div>
 
-              <p className="text-xs text-stone-300 leading-relaxed">
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 {(activeDisease as any).description}
               </p>
 
-              <div className="h-1.5 w-full rounded-full bg-stone-800 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
                 <div
                   className="h-full rounded-full"
                   style={{
@@ -961,7 +961,7 @@ export function GraphView({ graphData }: GraphViewProps) {
               </div>
 
               <div className="pt-1">
-                <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-2">
+                <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-2">
                   Symptoms
                 </div>
                 <div className="space-y-1.5">
@@ -981,13 +981,13 @@ export function GraphView({ graphData }: GraphViewProps) {
                       <span
                         className={
                           s.present === false
-                            ? "text-stone-500 line-through"
-                            : "text-stone-300"
+                            ? "text-muted-foreground line-through"
+                            : "text-muted-foreground"
                         }
                       >
                         {s.name}
                       </span>
-                      <span className="text-[10px] text-stone-500 ml-auto">
+                      <span className="text-[10px] text-muted-foreground ml-auto">
                         {s.present === true
                           ? "Confirmed"
                           : s.present === false
@@ -1002,26 +1002,26 @@ export function GraphView({ graphData }: GraphViewProps) {
           ) : (
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="inline-block w-2.5 h-2.5 rounded-full bg-white" />
-                <h3 className="text-sm font-semibold text-stone-100">
+                <span className="inline-block w-2.5 h-2.5 rounded-full bg-muted-foreground" />
+                <h3 className="text-sm font-semibold text-foreground">
                   Patient Profile
                 </h3>
               </div>
 
-              <p className="text-xs text-stone-300 leading-relaxed">
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 {MOCK_PATIENT.summary}
               </p>
 
               <div className="space-y-2">
                 <div>
-                  <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-1.5">
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5">
                     Confirmed Symptoms
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {MOCK_PATIENT.confirmed.map((s) => (
                       <span
                         key={s}
-                        className="inline-flex items-center rounded-full bg-emerald-950/60 border border-emerald-800/40 px-2 py-0.5 text-[10px] text-emerald-300"
+                        className="inline-flex items-center rounded-full bg-emerald-100/60 border border-emerald-200/40 px-2 py-0.5 text-[10px] text-emerald-800"
                       >
                         {s}
                       </span>
@@ -1030,14 +1030,14 @@ export function GraphView({ graphData }: GraphViewProps) {
                 </div>
 
                 <div>
-                  <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-1.5">
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5">
                     Denied Symptoms
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {MOCK_PATIENT.denied.map((s) => (
                       <span
                         key={s}
-                        className="inline-flex items-center rounded-full bg-red-950/40 border border-red-800/30 px-2 py-0.5 text-[10px] text-red-300 line-through"
+                        className="inline-flex items-center rounded-full bg-red-100/40 border border-red-200/30 px-2 py-0.5 text-[10px] text-red-700 line-through"
                       >
                         {s}
                       </span>
@@ -1047,25 +1047,25 @@ export function GraphView({ graphData }: GraphViewProps) {
               </div>
 
               <div className="grid grid-cols-2 gap-2 pt-1">
-                <div className="rounded-lg bg-stone-900/60 border border-stone-800 p-2">
-                  <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-1">
+                <div className="rounded-lg bg-card/60 border border-border p-2">
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">
                     Candidates
                   </div>
                   <div className="space-y-0.5">
                     {MOCK_PATIENT.candidates.map((c) => (
-                      <div key={c} className="text-[11px] text-stone-300">
+                      <div key={c} className="text-[11px] text-muted-foreground">
                         {c}
                       </div>
                     ))}
                   </div>
                 </div>
-                <div className="rounded-lg bg-stone-900/60 border border-stone-800 p-2">
-                  <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-1">
+                <div className="rounded-lg bg-card/60 border border-border p-2">
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">
                     Ruled Out
                   </div>
                   <div className="space-y-0.5">
                     {MOCK_PATIENT.ruledOut.map((r) => (
-                      <div key={r} className="text-[11px] text-stone-500">
+                      <div key={r} className="text-[11px] text-muted-foreground">
                         {r}
                       </div>
                     ))}
@@ -1085,22 +1085,22 @@ export function GraphView({ graphData }: GraphViewProps) {
               >
                 {(activeDisease as any).name}
               </h3>
-              <span className="text-xs font-mono text-emerald-400 shrink-0">
+              <span className="text-xs font-mono text-emerald-600 shrink-0">
                 {Math.round((activeDisease as any).score * 100)}%
               </span>
             </div>
 
             {(activeDisease as any).db_b_present && (
-              <div className="inline-flex items-center rounded-full bg-orange-950/40 border border-orange-800/40 px-2 py-0.5 text-[10px] text-orange-300">
+              <div className="inline-flex items-center rounded-full bg-orange-100/40 border border-orange-200/40 px-2 py-0.5 text-[10px] text-orange-800">
                 High-confidence match
               </div>
             )}
 
-            <p className="text-xs text-stone-300 leading-relaxed line-clamp-3">
+            <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
               {(activeDisease as any).evidence_summary}
             </p>
 
-            <div className="h-1.5 w-full rounded-full bg-stone-800 overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
               <div
                 className="h-full rounded-full"
                 style={{
@@ -1112,15 +1112,15 @@ export function GraphView({ graphData }: GraphViewProps) {
 
             {(activeDisease as any).denied_symptoms?.length > 0 && (
               <div className="pt-1">
-                <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-2">
+                <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-2">
                   Denied for this disease
                 </div>
                 <div className="space-y-1.5">
                   {(activeDisease as any).denied_symptoms.map(
                     (s: string, i: number) => (
                       <div key={i} className="flex items-center gap-2 text-xs">
-                        <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0 bg-red-400" />
-                        <span className="text-stone-500 line-through">{s}</span>
+                        <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0 bg-destructive" />
+                        <span className="text-muted-foreground line-through">{s}</span>
                       </div>
                     ),
                   )}
@@ -1131,15 +1131,15 @@ export function GraphView({ graphData }: GraphViewProps) {
         ) : (
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-white" />
-              <h3 className="text-sm font-semibold text-stone-100">
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-muted-foreground" />
+              <h3 className="text-sm font-semibold text-foreground">
                 Patient Profile
               </h3>
             </div>
 
             {hasData && (
               <div>
-                <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-1.5">
+                <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5">
                   Top Candidates
                 </div>
                 <div className="space-y-2">
@@ -1148,23 +1148,23 @@ export function GraphView({ graphData }: GraphViewProps) {
                     .map((d, i) => (
                       <div key={i}>
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="text-stone-300 truncate whitespace-nowrap overflow-hidden max-w-[75%]">
-                            <span className="text-stone-500 font-mono mr-1.5">
+                          <span className="text-muted-foreground truncate whitespace-nowrap overflow-hidden max-w-[75%]">
+                            <span className="text-muted-foreground font-mono mr-1.5">
                               {i + 1}.
                             </span>
                             {d.name}
                           </span>
-                          <span className="text-stone-500 shrink-0">
+                          <span className="text-muted-foreground shrink-0">
                             {Math.round(d.score * 100)}%
                           </span>
                         </div>
-                        <div className="h-1 w-full rounded-full bg-stone-800 overflow-hidden mt-0.5">
+                        <div className="h-1 w-full rounded-full bg-secondary overflow-hidden mt-0.5">
                           <div
                             className="h-full rounded-full"
                             style={{
                               width: `${d.score * 100}%`,
                               backgroundColor:
-                                i === 0 ? "#D97757" : "#57534e",
+                                i === 0 ? "#D97757" : "#9DA0A8",
                             }}
                           />
                         </div>
@@ -1174,7 +1174,7 @@ export function GraphView({ graphData }: GraphViewProps) {
               </div>
             )}
 
-            <p className="text-xs text-stone-300 leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               {(() => {
                 const text = patientProfile?.summary || REAL_FALLBACK.summary;
                 const words = text.split(/\s+/);
@@ -1186,7 +1186,7 @@ export function GraphView({ graphData }: GraphViewProps) {
             {patientProfile?.confirmed_propositional_symptoms &&
               patientProfile.confirmed_propositional_symptoms.length > 0 && (
                 <div>
-                  <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-1.5">
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5">
                     Confirmed Symptoms
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -1194,7 +1194,7 @@ export function GraphView({ graphData }: GraphViewProps) {
                       (s: string, i: number) => (
                         <span
                           key={i}
-                          className="inline-flex items-center rounded-full bg-emerald-950/40 border border-emerald-800/30 px-2 py-0.5 text-[10px] text-emerald-300"
+                          className="inline-flex items-center rounded-full bg-emerald-100/40 border border-emerald-200/30 px-2 py-0.5 text-[10px] text-emerald-800"
                         >
                           {s}
                         </span>
@@ -1209,17 +1209,17 @@ export function GraphView({ graphData }: GraphViewProps) {
                 {/* Uncertainty score */}
                 {displayGraphData && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-stone-500 uppercase tracking-wider">
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
                       Uncertainty
                     </span>
                     <span
                       className={cls(
                         "text-[10px] font-mono px-1.5 py-0.5 rounded",
                         displayGraphData.uncertainty < 0.3
-                          ? "bg-emerald-950/40 text-emerald-300"
+                          ? "bg-emerald-100/40 text-emerald-800"
                           : displayGraphData.uncertainty < 0.6
-                            ? "bg-amber-950/40 text-amber-300"
-                            : "bg-red-950/40 text-red-300",
+                            ? "bg-amber-100/40 text-amber-800"
+                            : "bg-red-100/40 text-red-700",
                       )}
                       title="Uncertainty: 0 = certain, 1 = completely uncertain"
                     >
@@ -1231,7 +1231,7 @@ export function GraphView({ graphData }: GraphViewProps) {
                 {patientProfile?.denied_propositional_symptoms &&
                   patientProfile.denied_propositional_symptoms.length > 0 && (
                     <div>
-                      <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-1.5">
+                      <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5">
                         Denied Symptoms
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -1239,7 +1239,7 @@ export function GraphView({ graphData }: GraphViewProps) {
                           (s: string, i: number) => (
                             <span
                               key={i}
-                              className="inline-flex items-center rounded-full bg-red-950/40 border border-red-800/30 px-2 py-0.5 text-[10px] text-red-300 line-through"
+                              className="inline-flex items-center rounded-full bg-red-100/40 border border-red-200/30 px-2 py-0.5 text-[10px] text-red-700 line-through"
                             >
                               {s}
                             </span>
@@ -1254,7 +1254,7 @@ export function GraphView({ graphData }: GraphViewProps) {
                     <div>
                       <button
                         onClick={() => setShowRuledOut((v) => !v)}
-                        className="text-[10px] text-stone-500 uppercase tracking-wider mb-1.5 hover:text-stone-300 transition-colors"
+                        className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5 hover:text-foreground transition-colors"
                       >
                         Ruled Out {showRuledOut ? "▾" : "▸"}
                       </button>
@@ -1264,7 +1264,7 @@ export function GraphView({ graphData }: GraphViewProps) {
                             (r: string, i: number) => (
                               <div
                                 key={i}
-                                className="text-[11px] text-stone-500"
+                                className="text-[11px] text-muted-foreground"
                               >
                                 {r}
                               </div>

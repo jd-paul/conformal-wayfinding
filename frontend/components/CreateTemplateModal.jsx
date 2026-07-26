@@ -59,11 +59,11 @@ export default function CreateTemplateModal({ isOpen, onClose, onCreateTemplate,
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="fixed left-1/2 top-1/2 z-50 w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-stone-800 bg-stone-900 p-6 shadow-xl"
+            className="fixed left-1/2 top-1/2 z-50 w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-card p-6 shadow-xl"
           >
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold">{isEditing ? "Edit Template" : "Create Template"}</h2>
-              <button onClick={handleCancel} className="rounded-lg p-1 hover:bg-stone-800">
+              <button onClick={handleCancel} className="rounded-lg p-1 hover:bg-secondary">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -79,7 +79,7 @@ export default function CreateTemplateModal({ isOpen, onClose, onCreateTemplate,
                   value={templateName}
                   onChange={(e) => setTemplateName(e.target.value)}
                   placeholder="E.g. Email Response, Code Review, Meeting Notes"
-                  className="w-full rounded-lg border border-stone-700 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-blue-500/20 bg-stone-800"
+                  className="w-full rounded-lg border border-border bg-secondary px-4 py-3 text-sm outline-none focus:border-ring focus:ring-ring/20"
                   autoFocus
                 />
               </div>
@@ -94,13 +94,13 @@ export default function CreateTemplateModal({ isOpen, onClose, onCreateTemplate,
                   onChange={(e) => setTemplateContent(e.target.value)}
                   placeholder="Enter your template content here. This will be inserted into the chat when you use the template."
                   rows={8}
-                  className="w-full rounded-lg border border-stone-700 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-blue-500/20 bg-stone-800 resize-none"
+                  className="w-full rounded-lg border border-border bg-secondary px-4 py-3 text-sm outline-none focus:border-ring focus:ring-ring/20 resize-none"
                 />
               </div>
 
-              <div className="flex items-start gap-3 rounded-lg bg-stone-800/50 p-4">
-                <Lightbulb className="h-5 w-5 text-stone-500 mt-0.5 shrink-0" />
-                <div className="text-sm text-stone-400">
+              <div className="flex items-start gap-3 rounded-lg bg-secondary/50 p-4">
+                <Lightbulb className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" />
+                <div className="text-sm text-muted-foreground">
                   <div className="font-medium mb-1">Pro tip</div>
                   <div>
                     Templates are perfect for frequently used prompts, instructions, or conversation starters. They'll
@@ -113,14 +113,14 @@ export default function CreateTemplateModal({ isOpen, onClose, onCreateTemplate,
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="flex-1 rounded-lg border border-stone-700 px-4 py-2 text-sm font-medium hover:bg-stone-800"
+                  className="flex-1 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={!templateName.trim() || !templateContent.trim()}
-                  className="flex-1 rounded-lg bg-white px-4 py-2 text-sm font-medium text-stone-900 hover:bg-stone-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isEditing ? "Update Template" : "Create Template"}
                 </button>

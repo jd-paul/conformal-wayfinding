@@ -56,12 +56,12 @@ export default function DomainSelector({ open, onSelect, onCancel }) {
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md bg-stone-900 border-stone-800 text-stone-100">
+      <DialogContent className="sm:max-w-md bg-card border-border text-foreground">
         {step === "domain" && (
           <>
             <DialogHeader>
-              <DialogTitle className="text-stone-100">Select Medical Domain</DialogTitle>
-              <DialogDescription className="text-stone-400">
+              <DialogTitle className="text-foreground">Select Medical Domain</DialogTitle>
+              <DialogDescription className="text-muted-foreground">
                 Choose a specialty to focus the diagnostic scope, or leave it on General for
                 auto-detection.
               </DialogDescription>
@@ -74,10 +74,10 @@ export default function DomainSelector({ open, onSelect, onCancel }) {
                   <Button
                     key={domain.key ?? "general"}
                     variant="outline"
-                    className="justify-start gap-3 h-auto py-3 px-4 border-stone-700 bg-stone-800/50 hover:bg-stone-800 hover:border-stone-600 text-stone-200"
+                    className="justify-start gap-3 h-auto py-3 px-4 border-border bg-secondary/50 hover:bg-secondary hover:border-border text-foreground"
                     onClick={() => handleDomainSelect(domain.key)}
                   >
-                    <Icon className="size-5 shrink-0 text-stone-400" />
+                    <Icon className="size-5 shrink-0 text-muted-foreground" />
                     <span className="text-sm font-medium">{domain.label}</span>
                   </Button>
                 );
@@ -89,8 +89,8 @@ export default function DomainSelector({ open, onSelect, onCancel }) {
         {step === "confidence" && (
           <>
             <DialogHeader>
-              <DialogTitle className="text-stone-100">Select Conformal Coverage</DialogTitle>
-              <DialogDescription className="text-stone-400">
+              <DialogTitle className="text-foreground">Select Conformal Coverage</DialogTitle>
+              <DialogDescription className="text-muted-foreground">
                 Higher coverage means a stricter filter — fewer candidate diseases, but higher
                 probability the true diagnosis is included.
               </DialogDescription>
@@ -101,13 +101,13 @@ export default function DomainSelector({ open, onSelect, onCancel }) {
                 <Button
                   key={opt.value}
                   variant="outline"
-                  className="justify-start gap-3 h-auto py-3 px-4 border-stone-700 bg-stone-800/50 hover:bg-stone-800 hover:border-stone-600 text-stone-200"
+                  className="justify-start gap-3 h-auto py-3 px-4 border-border bg-secondary/50 hover:bg-secondary hover:border-border text-foreground"
                   onClick={() => handleConfidenceSelect(opt.value)}
                 >
-                  <ShieldCheck className="size-5 shrink-0 text-stone-400" />
+                  <ShieldCheck className="size-5 shrink-0 text-muted-foreground" />
                   <div className="text-left">
                     <div className="text-sm font-medium">{opt.label}</div>
-                    <div className="text-xs text-stone-500">{opt.description}</div>
+                    <div className="text-xs text-muted-foreground">{opt.description}</div>
                   </div>
                 </Button>
               ))}
@@ -115,7 +115,7 @@ export default function DomainSelector({ open, onSelect, onCancel }) {
 
             <button
               onClick={handleBack}
-              className="mt-2 text-xs text-stone-500 hover:text-stone-300 transition-colors"
+              className="mt-2 text-xs text-muted-foreground hover:text-muted-foreground transition-colors"
             >
               ← Back to domain selection
             </button>

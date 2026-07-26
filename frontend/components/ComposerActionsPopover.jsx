@@ -110,32 +110,32 @@ export default function ComposerActionsPopover({ children }) {
                   <button
                     key={index}
                     onClick={() => handleAction(action.action)}
-                    className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-stone-800 rounded-lg transition-colors"
+                    className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-secondary rounded-lg transition-colors"
                   >
-                    <IconComponent className="h-5 w-5 text-stone-400" />
+                    <IconComponent className="h-5 w-5 text-muted-foreground" />
                     <span>{action.label}</span>
                     {action.badge && (
-                      <span className="ml-auto px-2 py-0.5 text-xs bg-blue-900 text-blue-300 rounded-full font-medium">
+                      <span className="ml-auto px-2 py-0.5 text-xs bg-primary/20 text-primary rounded-full font-medium">
                         {action.badge}
                       </span>
                     )}
                   </button>
                 )
               })}
-              <div className="my-1 border-t border-stone-700" />
+              <div className="my-1 border-t border-border" />
               <button
                 onClick={handleMoreClick}
-                className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-stone-800 rounded-lg transition-colors"
+                className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-secondary rounded-lg transition-colors"
               >
-                <MoreHorizontal className="h-5 w-5 text-stone-400" />
+                <MoreHorizontal className="h-5 w-5 text-muted-foreground" />
                 <span>More</span>
-                <ChevronRight className="h-4 w-4 ml-auto text-stone-400" />
+                <ChevronRight className="h-4 w-4 ml-auto text-muted-foreground" />
               </button>
             </div>
           </div>
         ) : (
           <div className="flex min-w-[440px]">
-            <div className="flex-1 p-2 border-r border-stone-700">
+            <div className="flex-1 p-2 border-r border-border">
               <div className="space-y-0.5">
                 {mainActions.map((action, index) => {
                   const IconComponent = action.icon
@@ -143,26 +143,26 @@ export default function ComposerActionsPopover({ children }) {
                     <button
                       key={index}
                       onClick={() => handleAction(action.action)}
-                      className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-stone-800 rounded-lg transition-colors"
+                      className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-secondary rounded-lg transition-colors"
                     >
-                      <IconComponent className="h-5 w-5 text-stone-400" />
+                      <IconComponent className="h-5 w-5 text-muted-foreground" />
                       <span>{action.label}</span>
                       {action.badge && (
-                        <span className="ml-auto px-2 py-0.5 text-xs bg-blue-900 text-blue-300 rounded-full font-medium">
+                        <span className="ml-auto px-2 py-0.5 text-xs bg-primary/20 text-primary rounded-full font-medium">
                           {action.badge}
                         </span>
                       )}
                     </button>
                   )
                 })}
-                <div className="my-1 border-t border-stone-700" />
+                <div className="my-1 border-t border-border" />
                 <button
                   onClick={handleBackClick}
-                  className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-stone-800 rounded-lg transition-colors bg-stone-800"
+                  className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-secondary rounded-lg transition-colors bg-secondary"
                 >
-                  <MoreHorizontal className="h-5 w-5 text-stone-400" />
+                  <MoreHorizontal className="h-5 w-5 text-muted-foreground" />
                   <span>More</span>
-                  <ChevronRight className="h-4 w-4 ml-auto text-stone-400" />
+                  <ChevronRight className="h-4 w-4 ml-auto text-muted-foreground" />
                 </button>
               </div>
             </div>
@@ -174,12 +174,12 @@ export default function ComposerActionsPopover({ children }) {
                     <button
                       key={index}
                       onClick={() => handleAction(action.action)}
-                      className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-stone-800 rounded-lg transition-colors"
+                      className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left hover:bg-secondary rounded-lg transition-colors"
                     >
                       {typeof IconComponent === "function" ? (
                         <IconComponent />
                       ) : (
-                        <IconComponent className="h-5 w-5 text-stone-400" />
+                        <IconComponent className="h-5 w-5 text-muted-foreground" />
                       )}
                       <span>{action.label}</span>
                     </button>

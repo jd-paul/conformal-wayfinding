@@ -4,39 +4,73 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  /* Atom light palette — extracted from Scratch work color palette.md */
+  --atom-accent: 61, 116, 246;
+  --atom-rosewater: 229, 148, 121;
+  --atom-flamingo: 197, 103, 131;
+  --atom-pink: 166, 37, 104;
+  --atom-mauve: 166, 37, 164;
+  --atom-red: 231, 85, 69;
+  --atom-maroon: 231, 101, 69;
+  --atom-peach: 227, 86, 73;
+  --atom-yellow: 152, 104, 0;
+  --atom-green: 78, 162, 76;
+  --atom-teal: 0, 188, 182;
+  --atom-sky: 0, 132, 188;
+  --atom-sapphire: 0, 119, 188;
+  --atom-blue: 61, 116, 246;
+  --atom-lavender: 152, 84, 151;
+
+  --atom-text: 56, 58, 66;
+  --atom-subtext1: 77, 80, 91;
+  --atom-subtext0: 99, 102, 116;
+
+  --atom-overlay2: 123, 124, 138;
+  --atom-overlay1: 148, 148, 158;
+  --atom-overlay0: 174, 173, 179;
+
+  --atom-surface2: 201, 197, 197;
+  --atom-surface1: 218, 216, 216;
+  --atom-surface0: 237, 237, 237;
+
+  --atom-base: 250, 250, 250;
+  --atom-mantle: 234, 234, 235;
+  --atom-crust: 219, 219, 220;
+
+  /* Theme-mapped variables */
+  --background: rgb(var(--atom-base));
+  --foreground: rgb(var(--atom-text));
+  --card: rgb(255 255 255);
+  --card-foreground: rgb(var(--atom-text));
+  --popover: rgb(255 255 255);
+  --popover-foreground: rgb(var(--atom-text));
+  --primary: rgb(var(--atom-accent));
+  --primary-foreground: rgb(255 255 255);
+  --secondary: rgb(var(--atom-surface0));
+  --secondary-foreground: rgb(var(--atom-text));
+  --muted: rgb(var(--atom-mantle));
+  --muted-foreground: rgb(var(--atom-subtext0));
+  --accent: rgb(var(--atom-accent));
+  --accent-foreground: rgb(255 255 255);
+  --destructive: rgb(var(--atom-red));
+  --destructive-foreground: rgb(255 255 255);
+  --border: rgb(var(--atom-surface1));
+  --input: rgb(var(--atom-surface1));
+  --ring: rgb(var(--atom-accent));
+  --chart-1: rgb(var(--atom-red));
+  --chart-2: rgb(var(--atom-green));
+  --chart-3: rgb(var(--atom-blue));
+  --chart-4: rgb(var(--atom-yellow));
+  --chart-5: rgb(var(--atom-pink));
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: rgb(var(--atom-base));
+  --sidebar-foreground: rgb(var(--atom-text));
+  --sidebar-primary: rgb(var(--atom-accent));
+  --sidebar-primary-foreground: rgb(255 255 255);
+  --sidebar-accent: rgb(var(--atom-surface0));
+  --sidebar-accent-foreground: rgb(var(--atom-text));
+  --sidebar-border: rgb(var(--atom-surface1));
+  --sidebar-ring: rgb(var(--atom-accent));
 }
 
 .dark {
@@ -127,7 +161,7 @@
 @layer utilities {
   .scrollbar-stone {
     scrollbar-width: thin;
-    scrollbar-color: oklch(0.708 0 0) transparent;
+    scrollbar-color: rgb(var(--atom-overlay1)) transparent;
   }
   .scrollbar-stone::-webkit-scrollbar {
     width: 4px;
@@ -136,20 +170,20 @@
     background: transparent;
   }
   .scrollbar-stone::-webkit-scrollbar-thumb {
-    background-color: oklch(0.756 0 0 / 0.4);
+    background-color: rgb(var(--atom-overlay1) / 0.4);
     border-radius: 9999px;
   }
   .scrollbar-stone::-webkit-scrollbar-thumb:hover {
-    background-color: oklch(0.556 0 0 / 0.6);
+    background-color: rgb(var(--atom-overlay1) / 0.6);
   }
 
   .dark .scrollbar-stone {
-    scrollbar-color: oklch(0.371 0 0) transparent;
+    scrollbar-color: rgb(var(--atom-overlay0)) transparent;
   }
   .dark .scrollbar-stone::-webkit-scrollbar-thumb {
-    background-color: oklch(0.371 0 0 / 0.5);
+    background-color: rgb(var(--atom-overlay0) / 0.5);
   }
   .dark .scrollbar-stone::-webkit-scrollbar-thumb:hover {
-    background-color: oklch(0.5 0 0 / 0.7);
+    background-color: rgb(var(--atom-overlay0) / 0.7);
   }
 }

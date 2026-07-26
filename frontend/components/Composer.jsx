@@ -87,9 +87,9 @@ const Composer = forwardRef(function Composer(
     <div className="p-1">
       <div
         className={cls(
-          "mx-auto flex flex-col rounded-[2rem] border backdrop-blur-xl shadow-lg transition-all duration-200",
-          "max-w-2xl border-stone-600 hover:border-stone-500",
-          "focus-within:border-stone-500", // Brighter border on focus
+          "mx-auto flex flex-col rounded-[2rem] border bg-card/80 backdrop-blur-xl shadow-lg transition-all duration-200",
+          "max-w-2xl border-border hover:border-ring",
+          "focus-within:border-ring", // Brighter border on focus
           "outline-none",
         )}
       >
@@ -102,7 +102,7 @@ const Composer = forwardRef(function Composer(
             placeholder="How can I help you today?"
             rows={1}
             className={cls(
-              "w-full resize-none bg-transparent text-sm outline-none placeholder:text-stone-400 transition-all duration-200",
+              "w-full resize-none bg-transparent text-sm outline-none placeholder:text-muted-foreground transition-all duration-200",
               "min-h-[24px] text-left leading-6",
             )}
             onKeyDown={(e) => {
@@ -119,14 +119,14 @@ const Composer = forwardRef(function Composer(
           <div className="flex items-center gap-3">
             <ComposerActionsPopover>
               <button
-                className="inline-flex shrink-0 items-center justify-center rounded-full p-2 text-stone-400 hover:bg-stone-800 hover:text-stone-300 transition-colors"
+                className="inline-flex shrink-0 items-center justify-center rounded-full p-2 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
                 title="Add attachment"
               >
                 <Plus className="h-5 w-5" />
               </button>
             </ComposerActionsPopover>
 
-            <span className="text-[11px] text-stone-500 tabular-nums select-none">
+            <span className="text-[11px] text-muted-foreground tabular-nums select-none">
               {tokensTotal.toLocaleString()} total ·{" "}
               {tokensInput.toLocaleString()} in ·{" "}
               {tokensOutput.toLocaleString()} out
@@ -140,8 +140,8 @@ const Composer = forwardRef(function Composer(
               className={cls(
                 "inline-flex shrink-0 items-center justify-center rounded-full p-2.5 transition-colors",
                 hasContent
-                  ? "bg-white text-stone-900 hover:bg-stone-200"
-                  : "bg-stone-800 text-stone-600 cursor-not-allowed",
+                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                  : "bg-secondary text-muted-foreground cursor-not-allowed",
               )}
             >
               {sending || busy ? (

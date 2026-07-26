@@ -60,19 +60,19 @@ export default function FolderRow({
 
   return (
     <div className="group">
-      <div className="flex items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-stone-800">
+      <div className="flex items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-secondary">
         <button onClick={handleToggle} className="flex items-center gap-2 flex-1 text-left">
           {isExpanded ? (
-            <ChevronDown className="h-4 w-4 text-stone-500" />
+            <ChevronDown className="h-4 w-4 text-muted-foreground" />
           ) : (
-            <ChevronRight className="h-4 w-4 text-stone-500" />
+            <ChevronRight className="h-4 w-4 text-muted-foreground" />
           )}
           <FolderIcon className="h-4 w-4" />
           <span className="truncate">{name}</span>
         </button>
 
         <div className="flex items-center gap-1">
-          <span className="rounded-md bg-stone-800 px-1.5 py-0.5 text-[11px] text-stone-300">
+          <span className="rounded-md bg-secondary px-1.5 py-0.5 text-[11px] text-muted-foreground">
             {count}
           </span>
 
@@ -82,7 +82,7 @@ export default function FolderRow({
                 e.stopPropagation()
                 setShowMenu(!showMenu)
               }}
-              className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-stone-700 transition-opacity"
+              className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-muted transition-opacity"
             >
               <MoreHorizontal className="h-3 w-3" />
             </button>
@@ -93,17 +93,17 @@ export default function FolderRow({
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="absolute right-0 top-full mt-1 w-32 rounded-lg border border-stone-800 bg-stone-900 py-1 shadow-lg z-[100]"
+                  className="absolute right-0 top-full mt-1 w-32 rounded-lg border border-border bg-card py-1 shadow-lg z-[100]"
                 >
                   <button
                     onClick={handleRename}
-                    className="w-full px-3 py-1.5 text-left text-xs hover:bg-stone-800"
+                    className="w-full px-3 py-1.5 text-left text-xs hover:bg-secondary"
                   >
                     Rename
                   </button>
                   <button
                     onClick={handleDelete}
-                    className="w-full px-3 py-1.5 text-left text-xs text-red-600 hover:bg-stone-800"
+                    className="w-full px-3 py-1.5 text-left text-xs text-destructive hover:bg-secondary"
                   >
                     Delete
                   </button>
@@ -134,7 +134,7 @@ export default function FolderRow({
                 />
               ))}
               {conversations.length === 0 && (
-                <div className="px-2 py-2 text-xs text-stone-400">
+                <div className="px-2 py-2 text-xs text-muted-foreground">
                   No conversations in this folder
                 </div>
               )}

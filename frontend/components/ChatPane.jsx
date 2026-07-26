@@ -17,14 +17,14 @@ function ThinkingMessage({ onPause }) {
     <Message role="assistant" boxed>
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-1">
-          <div className="h-2 w-2 animate-bounce rounded-full bg-stone-400 [animation-delay:-0.3s]"></div>
-          <div className="h-2 w-2 animate-bounce rounded-full bg-stone-400 [animation-delay:-0.15s]"></div>
-          <div className="h-2 w-2 animate-bounce rounded-full bg-stone-400"></div>
+          <div className="h-2 w-2 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.3s]"></div>
+          <div className="h-2 w-2 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.15s]"></div>
+          <div className="h-2 w-2 animate-bounce rounded-full bg-muted-foreground"></div>
         </div>
-        <span className="text-sm text-stone-500">AI is thinking...</span>
+        <span className="text-sm text-muted-foreground">AI is thinking...</span>
         <button
           onClick={onPause}
-          className="ml-auto inline-flex items-center gap-1 rounded-full border border-stone-700 px-2 py-1 text-xs text-stone-400 hover:bg-stone-800"
+          className="ml-auto inline-flex items-center gap-1 rounded-full border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-secondary"
         >
           <Square className="h-3 w-3" /> Pause
         </button>
@@ -99,7 +99,7 @@ const ChatPane = forwardRef(function ChatPane(
         <div className="mx-auto max-w-3xl">
           {messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20">
-              <div className="rounded-2xl bg-stone-900/60 p-8 text-center text-sm text-stone-400">
+              <div className="rounded-2xl bg-card/60 p-8 text-center text-sm text-muted-foreground">
                 <div className="mb-2 text-2xl">👋</div>
                 No messages yet. Say hello to start.
               </div>

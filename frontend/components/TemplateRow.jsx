@@ -51,21 +51,21 @@ export default function TemplateRow({ template, onUseTemplate, onEditTemplate, o
 
   return (
     <div className="group">
-      <div className="flex items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-stone-800">
+      <div className="flex items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-secondary">
         <button
           onClick={handleUse}
           className="flex items-center gap-2 flex-1 text-left min-w-0"
           title={`Use template: ${template.snippet}`}
         >
-          <FileText className="h-4 w-4 text-stone-500 shrink-0" />
+          <FileText className="h-4 w-4 text-muted-foreground shrink-0" />
           <div className="min-w-0 flex-1">
             <div className="truncate font-medium">{template.name}</div>
-            <div className="truncate text-xs text-stone-400">{template.snippet}</div>
+            <div className="truncate text-xs text-muted-foreground">{template.snippet}</div>
           </div>
         </button>
 
         <div className="flex items-center gap-1">
-          <span className="hidden group-hover:inline text-xs text-stone-400 px-1">Use</span>
+          <span className="hidden group-hover:inline text-xs text-muted-foreground px-1">Use</span>
 
           <div className="relative" ref={menuRef}>
             <button
@@ -73,7 +73,7 @@ export default function TemplateRow({ template, onUseTemplate, onEditTemplate, o
                 e.stopPropagation()
                 setShowMenu(!showMenu)
               }}
-              className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-stone-700 transition-opacity"
+              className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-muted transition-opacity"
             >
               <MoreHorizontal className="h-3 w-3" />
             </button>
@@ -84,31 +84,31 @@ export default function TemplateRow({ template, onUseTemplate, onEditTemplate, o
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="absolute right-0 top-full mt-1 w-36 rounded-lg border border-stone-800 bg-stone-900 py-1 shadow-lg z-[100]"
+                  className="absolute right-0 top-full mt-1 w-36 rounded-lg border border-border bg-card py-1 shadow-lg z-[100]"
                 >
                   <button
                     onClick={handleUse}
-                    className="w-full px-3 py-1.5 text-left text-xs hover:bg-stone-800 flex items-center gap-2"
+                    className="w-full px-3 py-1.5 text-left text-xs hover:bg-secondary flex items-center gap-2"
                   >
                     <Copy className="h-3 w-3" />
                     Use Template
                   </button>
                   <button
                     onClick={handleEdit}
-                    className="w-full px-3 py-1.5 text-left text-xs hover:bg-stone-800 flex items-center gap-2"
+                    className="w-full px-3 py-1.5 text-left text-xs hover:bg-secondary flex items-center gap-2"
                   >
                     <Edit3 className="h-3 w-3" />
                     Edit
                   </button>
                   <button
                     onClick={handleRename}
-                    className="w-full px-3 py-1.5 text-left text-xs hover:bg-stone-800"
+                    className="w-full px-3 py-1.5 text-left text-xs hover:bg-secondary"
                   >
                     Rename
                   </button>
                   <button
                     onClick={handleDelete}
-                    className="w-full px-3 py-1.5 text-left text-xs text-red-600 hover:bg-stone-800 flex items-center gap-2"
+                    className="w-full px-3 py-1.5 text-left text-xs text-destructive hover:bg-secondary flex items-center gap-2"
                   >
                     <Trash2 className="h-3 w-3" />
                     Delete

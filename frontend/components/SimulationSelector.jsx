@@ -58,10 +58,10 @@ export default function SimulationSelector({ open, onSelect, onCancel }) {
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md bg-stone-900 border-stone-800 text-stone-100">
+      <DialogContent className="sm:max-w-md bg-card border-border text-foreground">
         <DialogHeader>
-          <DialogTitle className="text-stone-100">Simulation Mode</DialogTitle>
-          <DialogDescription className="text-stone-400">
+          <DialogTitle className="text-foreground">Simulation Mode</DialogTitle>
+          <DialogDescription className="text-muted-foreground">
             Select a disease to simulate an automated patient conversation. One
             representative disease from each domain.
           </DialogDescription>
@@ -74,13 +74,13 @@ export default function SimulationSelector({ open, onSelect, onCancel }) {
               <Button
                 key={disease.key}
                 variant="outline"
-                className="justify-start gap-3 h-auto py-3 px-4 border-stone-700 bg-stone-800/50 hover:bg-stone-800 hover:border-stone-600 text-stone-200"
+                className="justify-start gap-3 h-auto py-3 px-4 border-border bg-secondary/50 hover:bg-secondary hover:border-border text-foreground"
                 onClick={() => onSelect(disease.key, disease.domain)}
               >
-                <Icon className="size-5 shrink-0 text-stone-400" />
+                <Icon className="size-5 shrink-0 text-muted-foreground" />
                 <div className="text-left">
                   <div className="text-sm font-medium">{disease.label}</div>
-                  <div className="text-xs text-stone-500">
+                  <div className="text-xs text-muted-foreground">
                     {disease.domainLabel}
                   </div>
                 </div>
@@ -89,8 +89,8 @@ export default function SimulationSelector({ open, onSelect, onCancel }) {
           })}
         </div>
 
-        <div className="mt-2 text-xs text-stone-500">
-          Simulates an <span className="text-stone-400 font-medium">accurate</span> patient
+        <div className="mt-2 text-xs text-muted-foreground">
+          Simulates an <span className="text-muted-foreground font-medium">accurate</span> patient
           persona across up to 6 turns. The session will be saved and graphed like any
           other conversation.
         </div>

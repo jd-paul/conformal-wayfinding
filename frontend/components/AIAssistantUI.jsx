@@ -16,15 +16,6 @@ import { Nodebar } from "./Nodebar";
 import { INITIAL_TEMPLATES, INITIAL_FOLDERS } from "./mockData";
 
 export default function AIAssistantUI() {
-  // Dark mode is always on — no theme toggle
-  useEffect(() => {
-    try {
-      document.documentElement.classList.add("dark");
-      document.documentElement.setAttribute("data-theme", "dark");
-      document.documentElement.style.colorScheme = "dark";
-    } catch {}
-  }, []);
-
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [collapsed, setCollapsed] = useState({
     pinned: true,
@@ -666,7 +657,7 @@ export default function AIAssistantUI() {
   const selected = conversations.find((c) => c.id === selectedId) || null;
 
   return (
-    <div className="h-screen w-full bg-stone-900 text-stone-100">
+    <div className="h-screen w-full bg-background text-foreground">
       <div className="flex h-screen w-full gap-2 py-2 pl-2">
         <Sidebar
           open={sidebarOpen}
@@ -696,9 +687,9 @@ export default function AIAssistantUI() {
           onUseTemplate={handleUseTemplate}
         />
 
-        <main className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-stone-500 bg-stone-950 shadow-sm relative">
+        <main className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm relative">
           {backendError && (
-            <div className="absolute top-0 left-0 right-0 z-10 bg-amber-900/80 text-amber-100 text-xs px-4 py-2 text-center">
+            <div className="absolute top-0 left-0 right-0 z-10 bg-amber-100/80 text-amber-900 text-xs px-4 py-2 text-center">
               {backendError}
             </div>
           )}

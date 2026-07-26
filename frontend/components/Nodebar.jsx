@@ -11,7 +11,7 @@ export function Nodebar({ open, onToggle, graphData }) {
   return (
     <aside
       className={cls(
-        "hidden lg:flex shrink-0 rounded-l-2xl flex-col border-y border-l border-stone-500 bg-stone-950 overflow-hidden",
+        "hidden lg:flex shrink-0 rounded-l-2xl flex-col border-y border-l border-border bg-card overflow-hidden",
         open ? (wide ? "w-[28rem]" : "w-80") : "w-14 items-center",
       )}
     >
@@ -25,7 +25,7 @@ export function Nodebar({ open, onToggle, graphData }) {
         )}
       >
         {open && (
-          <span className="text-sm font-semibold tracking-tight text-stone-200 break-words">
+          <span className="text-sm font-semibold tracking-tight text-foreground break-words">
             Graph View
           </span>
         )}
@@ -34,7 +34,7 @@ export function Nodebar({ open, onToggle, graphData }) {
           {open && (
             <button
               onClick={() => setWide((w) => !w)}
-              className="inline-flex items-center justify-center rounded-full py-1.5 px-2.5 border border-stone-700 bg-stone-800 text-stone-400 hover:border-stone-500 hover:text-stone-200"
+              className="inline-flex items-center justify-center rounded-full py-1.5 px-2.5 border border-border bg-secondary text-muted-foreground hover:border-border hover:text-foreground"
               title={wide ? "Narrow panel" : "Widen panel"}
             >
               {wide ? (
@@ -47,10 +47,10 @@ export function Nodebar({ open, onToggle, graphData }) {
           <button
             onClick={onToggle}
             className={cls(
-              "inline-flex items-center justify-center rounded-full text-stone-300 hover:bg-stone-700 hover:text-stone-200",
+              "inline-flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground",
               open
-                ? "py-1.5 px-3 border border-stone-700 bg-stone-800 hover:border-stone-500"
-                : "p-2 border-0 hover:border hover:border-stone-500",
+                ? "py-1.5 px-3 border border-border bg-secondary hover:border-border"
+                : "p-2 border-0 hover:border hover:border-border",
             )}
             aria-label={open ? "Close graph view" : "Open graph view"}
             title={open ? "Close graph view" : "Open graph view"}
